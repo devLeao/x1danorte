@@ -6,11 +6,8 @@ import { useEffect, useRef, useState } from "react";
 
 const NEXT_EVENT_ANNOUNCED = false;
 
-const reiDaNorteRanking = [
-  { pos: "01", name: "Vitinho", games: "1 jogo", record: "1 vitoria", image: "/confrontos/vitin.png", champion: true },
-  { pos: "02", name: "Marlon", games: "1 jogo", record: "1 vitoria", image: "/confrontos/marlon.png" },
-  { pos: "03", name: "Salles", games: "1 jogo", record: "1 vitoria", image: "/confrontos/salles3x4.png" },
-];
+// Data do próximo evento (01/11/2026, domingo). Meses no JS começam em 0.
+const NEXT_EVENT_DATE = new Date(2026, 10, 1, 0, 0, 0);
 
 const fights = [
   {
@@ -35,11 +32,21 @@ const fights = [
 
 const duelCardTitles = ["Victor x Macedo", "Aposentados x Roma", "Salles x Marlon"];
 
-const instagramVideos: string[] = [
-  "https://www.instagram.com/p/Dad-p7jxs1d/",
-  "https://www.instagram.com/p/DaRCO_iRVZ2/",
-  "https://www.instagram.com/p/DaOn8l2RYPS/",
-  "https://www.instagram.com/p/DaKtfIORXMW/",
+// Momentos da Norte.
+// - Só `instagram`: usa o embed oficial (o Instagram decide se o vídeo toca aqui ou abre no app).
+// - Com `video`: toca o mp4 direto no site (coloque o arquivo em /public/videos) e mantém o link pro post.
+type Momento = {
+  instagram: string;
+  video?: string;
+  poster?: string;
+  title?: string;
+};
+
+const momentos: Momento[] = [
+  { instagram: "https://www.instagram.com/p/Dad-p7jxs1d/" },
+  { instagram: "https://www.instagram.com/p/DaRCO_iRVZ2/" },
+  { instagram: "https://www.instagram.com/p/DaOn8l2RYPS/" },
+  { instagram: "https://www.instagram.com/p/DaKtfIORXMW/" },
 ];
 
 const partners = [
@@ -73,6 +80,7 @@ export default function X1DaNorteSite() {
             className="h-20 w-auto object-contain md:h-24"
           />
           <nav className="hidden gap-8 text-xs font-bold uppercase tracking-[0.28em] text-white/60 md:flex">
+            <a href="#save-the-date" className="transition hover:text-[#D9A404]">Save the date</a>
             <a href="#evento" className="transition hover:text-[#D9A404]">A Liga</a>
             <a href="#rei" className="transition hover:text-[#D9A404]">Rei da Norte</a>
             <a href="#rainha" className="transition hover:text-[#D9A404]">Rainha da Norte</a>
@@ -130,6 +138,40 @@ export default function X1DaNorteSite() {
         </div>
       </section>
 
+      {/* SAVE THE DATE */}
+      <section id="save-the-date" className="relative overflow-hidden border-b border-white/10 bg-[#D9A404] text-black">
+        <div className="pointer-events-none absolute inset-0 select-none overflow-hidden" aria-hidden="true">
+          <p className="absolute -left-4 top-1/2 -translate-y-1/2 whitespace-nowrap font-[family-name:var(--font-display)] text-[22vw] leading-none text-black/[.07] lg:text-[14rem]">
+            SAVE THE DATE
+          </p>
+        </div>
+        <div className="relative mx-auto grid max-w-7xl gap-10 px-6 py-16 lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:px-8 lg:py-20">
+          <div>
+            <p className="skew-tag inline-flex items-center bg-black px-5 py-2 text-xs font-bold uppercase tracking-[0.3em] text-[#D9A404]">
+              Próximo evento
+            </p>
+            <h2 className="mt-5 font-[family-name:var(--font-display)] text-6xl leading-[0.85] md:text-8xl">
+              SAVE THE <span className="text-white">DATE</span>
+            </h2>
+            <p className="mt-5 font-[family-name:var(--font-display)] text-5xl leading-none md:text-7xl">01.11.26</p>
+            <p className="mt-3 text-xs font-bold uppercase tracking-[0.3em] text-black/60">Domingo · Card e local em breve</p>
+            <p className="mt-6 max-w-lg text-base leading-7 text-black/75">
+              A próxima edição do X1 da Norte já tem data. Cinturão em jogo, chamadas novas e o card sendo montado. Quer estar nele? Manda o desafio.
+            </p>
+            <a
+              href="#contato"
+              className="skew-tag mt-8 inline-flex bg-black px-8 py-4 text-sm font-bold uppercase tracking-[0.2em] text-[#D9A404] transition hover:bg-white hover:text-black"
+            >
+              Quero estar no card
+            </a>
+          </div>
+
+          <Reveal>
+            <Countdown target={NEXT_EVENT_DATE} />
+          </Reveal>
+        </div>
+      </section>
+
       {/* A LIGA */}
       <section id="evento" className="relative overflow-hidden bg-[#0e0e0e] py-24">
         <video
@@ -183,7 +225,7 @@ export default function X1DaNorteSite() {
                 </h2>
               </div>
             </div>
-            <p className="max-w-md text-white/55">Vitinho chega como dono do cinturão e lidera o ranking atual do Rei da Norte.</p>
+            <p className="max-w-md text-white/55">Vitinho é o dono do cinturão e o nome a ser batido no Rei da Norte.</p>
           </div>
 
           <Reveal>
@@ -220,52 +262,20 @@ export default function X1DaNorteSite() {
             </div>
             </div>
 
-            <div className="bg-[#0e0e0e]">
-              <div className="border-b border-white/10 px-7 py-6 md:px-8">
-                <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#D9A404]">Ranking atual</p>
-                <h3 className="mt-2 font-[family-name:var(--font-display)] text-4xl text-white md:text-5xl">Rei da Norte</h3>
-              </div>
-
-              <div className="divide-y divide-white/10">
-                {reiDaNorteRanking.map((row) => (
-                  <div
-                    key={row.pos}
-                    className={`relative grid min-h-[124px] grid-cols-[64px_88px_minmax(0,1fr)_auto] items-center gap-4 px-6 transition-colors duration-300 ${
-                      row.champion ? "bg-[#D9A404] text-black" : "text-white hover:bg-white/5"
-                    }`}
-                  >
-                    <p className={`font-[family-name:var(--font-display)] text-3xl ${row.champion ? "text-black/55" : "text-white/25"}`}>
-                      {row.pos}
-                    </p>
-                    <div className="relative h-[104px] w-[88px] self-end overflow-hidden">
-                      <Image
-                        src={row.image}
-                        alt={row.name}
-                        width={160}
-                        height={220}
-                        className="h-full w-full object-cover object-top"
-                      />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="font-[family-name:var(--font-display)] text-3xl leading-none md:text-4xl">{row.name}</p>
-                      <p className={`mt-2 text-xs font-bold uppercase tracking-[0.2em] ${row.champion ? "text-black/65" : "text-white/40"}`}>
-                        {row.games} / {row.record}
-                      </p>
-                    </div>
-                    {row.champion ? (
-                      <Image
-                        src="/confrontos/cinturão.png"
-                        alt="Cinturao"
-                        width={110}
-                        height={80}
-                        className="w-16 rotate-6 object-contain"
-                      />
-                    ) : (
-                      <span className="font-[family-name:var(--font-display)] text-3xl text-white/15">#{row.pos}</span>
-                    )}
-                  </div>
-                ))}
-              </div>
+            <div className="flex flex-col justify-center bg-[#0e0e0e] p-8 md:p-10">
+              <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#D9A404]">O reinado</p>
+              <h3 className="mt-2 font-[family-name:var(--font-display)] text-4xl text-white md:text-5xl">
+                Vitinho, Rei da Norte
+              </h3>
+              <p className="mt-5 max-w-md text-base leading-7 text-white/60">
+                Dono do cinturão e do posto máximo da liga. O trono só muda de mão dentro da quadra — quem quiser o título precisa chamar e provar.
+              </p>
+              <a
+                href="#contato"
+                className="skew-tag mt-8 w-fit border-2 border-[#D9A404] px-7 py-3 text-xs font-bold uppercase tracking-[0.2em] text-[#D9A404] transition hover:bg-[#D9A404] hover:text-black"
+              >
+                Quero desafiar o Rei
+              </a>
             </div>
           </div>
           </Reveal>
@@ -315,6 +325,12 @@ export default function X1DaNorteSite() {
               <p className="mt-5 max-w-md text-base leading-7 text-white/60">
                 Em uma noite mágica na Arena Águia Dourada, Rafaela leva o cinturão na partida contra Maiza e vence pelo placar de 4x1. O reinado começa — quem vai ser a próxima a desafiar?
               </p>
+              <a
+                href="#contato"
+                className="skew-tag mt-8 w-fit border-2 border-[#D9A404] px-7 py-3 text-xs font-bold uppercase tracking-[0.2em] text-[#D9A404] transition hover:bg-[#D9A404] hover:text-black"
+              >
+                Quero desafiar a Rainha
+              </a>
             </div>
           </div>
           </Reveal>
@@ -332,18 +348,44 @@ export default function X1DaNorteSite() {
             MOMENTOS DA <span className="text-[#D9A404]">NORTE</span>
           </h2>
 
-          {instagramVideos.length > 0 ? (
+          {momentos.length > 0 ? (
             <>
               <HorizontalScroller>
-                {instagramVideos.map((url, index) => (
-                  <div key={url} className="shrink-0 snap-start" style={{ width: "min(85vw, 360px)" }}>
+                {momentos.map((momento, index) => (
+                  <div key={momento.instagram} className="shrink-0 snap-start" style={{ width: "min(85vw, 360px)" }}>
                     <Reveal delay={index * 100}>
-                      <blockquote
-                        className="instagram-media"
-                        data-instgrm-permalink={url}
-                        data-instgrm-version="14"
-                        style={{ background: "#000", border: 0, margin: 0, width: "100%" }}
-                      />
+                      {momento.video ? (
+                        <div className="overflow-hidden border border-white/10 bg-black">
+                          <video
+                            className="aspect-[9/16] w-full bg-black object-cover"
+                            src={momento.video}
+                            poster={momento.poster}
+                            controls
+                            playsInline
+                            preload="metadata"
+                          />
+                          <div className="flex items-center justify-between gap-3 px-4 py-3">
+                            <p className="truncate text-xs font-bold uppercase tracking-[0.2em] text-white/60">
+                              {momento.title ?? "X1 da Norte"}
+                            </p>
+                            <a
+                              href={momento.instagram}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="shrink-0 text-xs font-bold uppercase tracking-[0.2em] text-[#D9A404] transition hover:text-white"
+                            >
+                              Ver no Instagram
+                            </a>
+                          </div>
+                        </div>
+                      ) : (
+                        <blockquote
+                          className="instagram-media"
+                          data-instgrm-permalink={momento.instagram}
+                          data-instgrm-version="14"
+                          style={{ background: "#000", border: 0, margin: 0, width: "100%" }}
+                        />
+                      )}
                     </Reveal>
                   </div>
                 ))}
@@ -396,7 +438,7 @@ export default function X1DaNorteSite() {
                 QUER TEU NOME NO <span className="text-[#D9A404]">PRÓXIMO CARD</span>?
               </h2>
               <p className="mt-6 max-w-2xl text-lg leading-8 text-white/65">
-                Faz um vídeo, posta no Instagram marcando <span className="font-bold text-white">@x1_danorte</span> e desafia o jogador que você quer enfrentar.
+                Faz um vídeo, posta no Instagram marcando <span className="font-bold text-white">@x1_danorte</span> e desafia o jogador que você quer enfrentar ou nos chame na DM.
               </p>
             </div>
 
@@ -410,12 +452,12 @@ export default function X1DaNorteSite() {
                 Marcar no Instagram
               </a>
               <a
-                href="https://wa.me/5531987373781"
+                href="https://ig.me/m/x1_danorte"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="skew-tag border-2 border-white/20 px-7 py-4 text-center text-sm font-bold uppercase tracking-[0.2em] text-white transition hover:border-[#D9A404] hover:text-[#D9A404]"
               >
-                Chamar no WhatsApp
+                Chamar na DM
               </a>
             </div>
           </div>
@@ -465,6 +507,7 @@ export default function X1DaNorteSite() {
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#D9A404]">Mapa</p>
               <div className="mt-5 grid gap-3">
+                <a href="#save-the-date" className="text-sm font-bold uppercase tracking-[0.16em] text-white/55 transition hover:text-[#D9A404]">Save the date</a>
                 <a href="#evento" className="text-sm font-bold uppercase tracking-[0.16em] text-white/55 transition hover:text-[#D9A404]">A liga</a>
                 <a href="#rei" className="text-sm font-bold uppercase tracking-[0.16em] text-white/55 transition hover:text-[#D9A404]">Rei da Norte</a>
                 <a href="#rainha" className="text-sm font-bold uppercase tracking-[0.16em] text-white/55 transition hover:text-[#D9A404]">Rainha da Norte</a>
@@ -497,6 +540,44 @@ export default function X1DaNorteSite() {
 
       <StickyAdBar />
     </main>
+  );
+}
+
+function Countdown({ target }: { target: Date }) {
+  // Só calcula no cliente pra não dar diferença entre servidor e navegador.
+  const [remaining, setRemaining] = useState<number | null>(null);
+
+  useEffect(() => {
+    const tick = () => setRemaining(Math.max(0, target.getTime() - Date.now()));
+    tick();
+    const id = window.setInterval(tick, 1000);
+    return () => window.clearInterval(id);
+  }, [target]);
+
+  const totalSeconds = remaining === null ? null : Math.floor(remaining / 1000);
+  const units: [string, number | null][] = [
+    ["Dias", totalSeconds === null ? null : Math.floor(totalSeconds / 86400)],
+    ["Horas", totalSeconds === null ? null : Math.floor((totalSeconds % 86400) / 3600)],
+    ["Min", totalSeconds === null ? null : Math.floor((totalSeconds % 3600) / 60)],
+    ["Seg", totalSeconds === null ? null : totalSeconds % 60],
+  ];
+
+  return (
+    <div className="border-2 border-black bg-black p-6 text-center text-white md:p-8">
+      <p className="text-xs font-bold uppercase tracking-[0.35em] text-[#D9A404]">
+        {remaining === 0 ? "É hoje" : "Contagem regressiva"}
+      </p>
+      <div className="mt-5 grid grid-cols-4 divide-x divide-white/10">
+        {units.map(([label, value]) => (
+          <div key={label} className="px-2">
+            <p className="font-[family-name:var(--font-display)] text-4xl leading-none text-white tabular-nums sm:text-5xl md:text-6xl">
+              {value === null ? "--" : String(value).padStart(2, "0")}
+            </p>
+            <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.3em] text-white/45">{label}</p>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -618,7 +699,13 @@ function StickyAdBar() {
           Patrocinado
         </span>
 
-        <div className="relative flex-1 overflow-hidden border border-white/10 bg-[#0a0a0a]">
+        <a
+          href="https://wa.me/5531987373781"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Anuncie aqui: fale com a gente no WhatsApp"
+          className="relative flex-1 overflow-hidden border border-white/10 bg-[#0a0a0a] transition hover:border-[#D9A404]"
+        >
           <video
             className="block h-[56px] w-full object-contain md:hidden"
             src="/anuncios.mp4"
@@ -635,7 +722,7 @@ function StickyAdBar() {
             loop
             playsInline
           />
-        </div>
+        </a>
 
         <div className="hidden shrink-0 md:block">
           <button
