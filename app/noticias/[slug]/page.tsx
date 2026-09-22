@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CapaNoticia } from "../../components/CapaNoticia";
 import { SiteFooter, SiteHeader } from "../../components/SiteChrome";
 import { StickyAdBar } from "../../components/StickyAdBar";
 import { SITE, SITE_URL } from "../../site";
@@ -79,36 +80,36 @@ export default async function NoticiaPage({
   };
 
   return (
-    <main className="min-h-screen bg-[#0A0A0A] pb-[92px] font-[family-name:var(--font-tag)] text-[#F5F5F5] selection:bg-[#D9A404] selection:text-black md:pb-[118px]">
+    <main className="min-h-screen bg-bg pb-[92px] font-[family-name:var(--font-tag)] text-ink selection:bg-gold selection:text-on-gold md:pb-[118px]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="border-b-4 border-[#D9A404] bg-black">
+      <div className="border-b-4 border-gold bg-bg-deep">
         <SiteHeader />
         <div className="mx-auto max-w-3xl px-6 pb-14 pt-4 lg:px-8">
-          <nav aria-label="Você está aqui" className="text-xs font-bold uppercase tracking-[0.2em] text-white/35">
-            <Link href="/" className="transition hover:text-[#D9A404]">Início</Link>
+          <nav aria-label="Você está aqui" className="text-xs font-bold uppercase tracking-[0.2em] text-faint">
+            <Link href="/" className="transition hover:text-gold">Início</Link>
             <span className="px-2">/</span>
-            <Link href="/noticias" className="transition hover:text-[#D9A404]">Notícias</Link>
+            <Link href="/noticias" className="transition hover:text-gold">Notícias</Link>
           </nav>
 
           {noticia.rascunho ? (
-            <p className="mt-6 border-2 border-[#D9A404] bg-[#D9A404]/10 px-5 py-3 text-xs font-bold uppercase tracking-[0.2em] text-[#D9A404]">
+            <p className="mt-6 border-2 border-gold bg-gold/10 px-5 py-3 text-xs font-bold uppercase tracking-[0.2em] text-gold">
               Rascunho — não aparece na listagem nem no Google
             </p>
           ) : null}
 
-          <p className="mt-6 text-xs font-bold uppercase tracking-[0.3em] text-[#D9A404]">
+          <p className="mt-6 text-xs font-bold uppercase tracking-[0.3em] text-gold">
             {noticia.categoria}
             {noticia.edicao ? ` · ${noticia.edicao}ª edição` : ""}
           </p>
-          <h1 className="mt-4 font-[family-name:var(--font-display)] text-5xl leading-[0.9] text-white md:text-7xl">
+          <h1 className="mt-4 font-[family-name:var(--font-display)] text-5xl leading-[0.9] text-ink-strong md:text-7xl">
             {noticia.titulo}
           </h1>
-          <p className="mt-6 text-lg leading-8 text-white/65">{noticia.resumo}</p>
-          <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-white/35">
+          <p className="mt-6 text-lg leading-8 text-muted">{noticia.resumo}</p>
+          <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-faint">
             <time dateTime={noticia.data}>{formatarData(noticia.data)}</time>
             {noticia.atualizadaEm ? (
               <> · Atualizada em <time dateTime={noticia.atualizadaEm}>{formatarData(noticia.atualizadaEm)}</time></>
@@ -117,15 +118,15 @@ export default async function NoticiaPage({
         </div>
       </div>
 
+      {/* Sem foto, a matéria começa direto no texto — um card vazio do
+          tamanho de uma capa fica pior do que não ter capa nenhuma. */}
       {noticia.imagem ? (
         <div className="mx-auto max-w-5xl px-6 pt-12 lg:px-8">
-          <div className="relative aspect-[16/10] overflow-hidden bg-[#0e0e0e] md:aspect-[16/8]">
-            <Image
-              src={noticia.imagem}
-              alt={noticia.imagemAlt ?? noticia.titulo}
-              width={1400}
-              height={900}
+          <div className="relative aspect-[16/10] overflow-hidden bg-surface md:aspect-[16/8]">
+            <CapaNoticia
+              noticia={noticia}
               priority
+              sizes={{ width: 1400, height: 900 }}
               className="h-full w-full object-cover object-center"
             />
           </div>
@@ -138,7 +139,7 @@ export default async function NoticiaPage({
             return (
               <h2
                 key={index}
-                className="mt-12 font-[family-name:var(--font-display)] text-4xl leading-none text-[#D9A404] first:mt-0 md:text-5xl"
+                className="mt-12 font-[family-name:var(--font-display)] text-4xl leading-none text-gold first:mt-0 md:text-5xl"
               >
                 {bloco.texto}
               </h2>
@@ -149,8 +150,8 @@ export default async function NoticiaPage({
             return (
               <ul key={index} className="mt-6 grid gap-3">
                 {bloco.itens.map((item) => (
-                  <li key={item} className="flex gap-3 text-base leading-7 text-white/70">
-                    <span aria-hidden="true" className="mt-[10px] h-2 w-2 shrink-0 bg-[#D9A404]" />
+                  <li key={item} className="flex gap-3 text-base leading-7 text-muted">
+                    <span aria-hidden="true" className="mt-[10px] h-2 w-2 shrink-0 bg-gold" />
                     {item}
                   </li>
                 ))}
@@ -158,11 +159,55 @@ export default async function NoticiaPage({
             );
           }
 
+          if (bloco.tipo === "foto") {
+            return (
+              <figure key={index} className="mt-10">
+                <div className="overflow-hidden bg-surface">
+                  <Image
+                    src={bloco.src}
+                    alt={bloco.alt}
+                    width={1200}
+                    height={900}
+                    className="h-auto w-full object-cover"
+                  />
+                </div>
+                {bloco.legenda ? (
+                  <figcaption className="mt-3 border-l-2 border-gold pl-4 text-sm leading-6 text-faint">
+                    {bloco.legenda}
+                  </figcaption>
+                ) : null}
+              </figure>
+            );
+          }
+
+          if (bloco.tipo === "placar") {
+            return (
+              <div key={index} className="mt-8 border-2 border-gold bg-surface">
+                <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 p-6 md:p-7">
+                  <p className="font-[family-name:var(--font-display)] text-2xl leading-tight text-ink-strong md:text-3xl">
+                    {bloco.casa}
+                  </p>
+                  <p className="bg-gold px-5 py-2 text-center font-[family-name:var(--font-display)] text-2xl leading-none text-on-gold md:text-3xl">
+                    {bloco.resultado}
+                  </p>
+                  <p className="text-right font-[family-name:var(--font-display)] text-2xl leading-tight text-ink-strong md:text-3xl">
+                    {bloco.visitante}
+                  </p>
+                </div>
+                {bloco.nota ? (
+                  <p className="border-t border-line px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] text-faint md:px-7">
+                    {bloco.nota}
+                  </p>
+                ) : null}
+              </div>
+            );
+          }
+
           if (bloco.tipo === "destaque") {
             return (
               <p
                 key={index}
-                className="mt-8 border-l-4 border-[#D9A404] bg-white/[.03] px-6 py-5 font-[family-name:var(--font-display)] text-2xl leading-tight text-white md:text-3xl"
+                className="mt-8 border-l-4 border-gold bg-veil px-6 py-5 font-[family-name:var(--font-display)] text-2xl leading-tight text-ink-strong md:text-3xl"
               >
                 {bloco.texto}
               </p>
@@ -170,23 +215,23 @@ export default async function NoticiaPage({
           }
 
           return (
-            <p key={index} className="mt-6 text-base leading-8 text-white/70 first:mt-0 md:text-lg">
+            <p key={index} className="mt-6 text-base leading-8 text-muted first:mt-0 md:text-lg">
               {bloco.texto}
             </p>
           );
         })}
 
-        <div className="mt-14 border-2 border-[#D9A404] p-8">
-          <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#D9A404]">Entre no radar</p>
-          <p className="mt-4 text-lg leading-8 text-white/70">
+        <div className="mt-14 border-2 border-gold p-8">
+          <p className="text-xs font-bold uppercase tracking-[0.3em] text-gold">Entre no radar</p>
+          <p className="mt-4 text-lg leading-8 text-muted">
             Faz um vídeo, posta no Instagram marcando{" "}
-            <span className="font-bold text-white">@x1_danorte</span> e desafia o jogador que você quer enfrentar ou nos chame na DM.
+            <span className="font-bold text-ink-strong">@x1_danorte</span> e desafia o jogador que você quer enfrentar ou nos chame na DM.
           </p>
           <a
             href={SITE.instagram}
             target="_blank"
             rel="noopener noreferrer"
-            className="skew-tag mt-7 inline-flex bg-[#D9A404] px-7 py-4 text-sm font-bold uppercase tracking-[0.2em] text-black transition hover:bg-white"
+            className="skew-tag mt-7 inline-flex bg-gold px-7 py-4 text-sm font-bold uppercase tracking-[0.2em] text-on-gold transition hover:bg-ink-strong hover:text-bg"
           >
             Marcar no Instagram
           </a>
@@ -194,19 +239,19 @@ export default async function NoticiaPage({
       </article>
 
       {outras.length > 0 ? (
-        <section className="border-t border-white/10 bg-[#0e0e0e] py-16">
+        <section className="border-t border-line bg-surface py-16">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
-            <h2 className="font-[family-name:var(--font-display)] text-4xl text-white md:text-5xl">
-              MAIS DA <span className="text-[#D9A404]">NORTE</span>
+            <h2 className="font-[family-name:var(--font-display)] text-4xl text-ink-strong md:text-5xl">
+              MAIS DA <span className="text-gold">NORTE</span>
             </h2>
-            <div className="mt-8 grid gap-px bg-white/10 md:grid-cols-3">
+            <div className="mt-8 grid gap-px bg-line md:grid-cols-3">
               {outras.map((item) => (
-                <Link key={item.slug} href={`/noticias/${item.slug}`} className="group bg-[#0e0e0e] p-7">
-                  <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#D9A404]">{item.categoria}</p>
-                  <p className="mt-3 font-[family-name:var(--font-display)] text-2xl leading-tight text-white transition group-hover:text-[#D9A404]">
+                <Link key={item.slug} href={`/noticias/${item.slug}`} className="group bg-surface p-7">
+                  <p className="text-xs font-bold uppercase tracking-[0.3em] text-gold">{item.categoria}</p>
+                  <p className="mt-3 font-[family-name:var(--font-display)] text-2xl leading-tight text-ink-strong transition group-hover:text-gold">
                     {item.titulo}
                   </p>
-                  <p className="mt-4 text-xs font-bold uppercase tracking-[0.2em] text-white/30">
+                  <p className="mt-4 text-xs font-bold uppercase tracking-[0.2em] text-faint">
                     <time dateTime={item.data}>{formatarData(item.data)}</time>
                   </p>
                 </Link>

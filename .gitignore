@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+public/noticias/1/
+public/noticias/2/
+public/noticias/3/

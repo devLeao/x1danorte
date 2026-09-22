@@ -7,9 +7,9 @@ export function StickyAdBar() {
   const [muted, setMuted] = useState(true);
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 border-t-2 border-[#D9A404] bg-black">
+    <div className="fixed inset-x-0 bottom-0 z-50 border-t-2 border-gold bg-bg-deep">
       <div className="mx-auto flex max-w-7xl items-center gap-3 px-3 py-2 md:gap-4 md:px-6 md:py-3">
-        <span className="hidden shrink-0 bg-[#D9A404] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-black sm:inline-flex">
+        <span className="hidden shrink-0 bg-gold px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-on-gold sm:inline-flex">
           Patrocinado
         </span>
 
@@ -18,7 +18,7 @@ export function StickyAdBar() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Anuncie aqui: fale com a gente no WhatsApp"
-          className="relative flex-1 overflow-hidden border border-white/10 bg-[#0a0a0a] transition hover:border-[#D9A404]"
+          className="relative flex-1 overflow-hidden border border-line bg-bg transition hover:border-gold"
         >
           <video
             className="block h-[56px] w-full object-contain md:hidden"

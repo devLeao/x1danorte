@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SITE } from "../site";
+import { ThemeToggle } from "./ThemeToggle";
 
 const navLinks = [
   { href: "/#save-the-date", label: "Save the date" },
@@ -24,37 +25,40 @@ export function SiteHeader() {
           className="h-20 w-auto object-contain md:h-24"
         />
       </Link>
-      <nav className="hidden gap-8 text-xs font-bold uppercase tracking-[0.28em] text-white/60 lg:flex">
-        {navLinks.map((link) => (
-          <Link key={link.href} href={link.href} className="transition hover:text-[#D9A404]">
-            {link.label}
-          </Link>
-        ))}
-      </nav>
+      <div className="flex items-center gap-8">
+        <nav className="hidden gap-8 text-xs font-bold uppercase tracking-[0.28em] text-muted lg:flex">
+          {navLinks.map((link) => (
+            <Link key={link.href} href={link.href} className="transition hover:text-gold">
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+        <ThemeToggle />
+      </div>
     </header>
   );
 }
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-white/10 bg-black">
+    <footer className="border-t border-line bg-bg-deep">
       <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[1.15fr_.8fr_auto] lg:items-start">
           <div>
             <Image src="/logo.png" alt="Logo X1 da Norte" width={140} height={112} className="h-20 w-auto object-contain" />
-            <p className="mt-5 max-w-md text-sm leading-6 text-white/50">
+            <p className="mt-5 max-w-md text-sm leading-6 text-faint">
               X1 da Norte é duelo, cinturão e chamada pesada. Quem quer respeito precisa provar dentro da quadra.
             </p>
           </div>
 
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#D9A404]">Mapa</p>
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-gold">Mapa</p>
             <div className="mt-5 grid gap-3">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="text-sm font-bold uppercase tracking-[0.16em] text-white/55 transition hover:text-[#D9A404]"
+                  className="text-sm font-bold uppercase tracking-[0.16em] text-muted transition hover:text-gold"
                 >
                   {link.label}
                 </Link>
@@ -63,7 +67,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#D9A404]">Contato</p>
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-gold">Contato</p>
             <div className="mt-5 flex items-center gap-3">
               <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="footer-icon-button">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" /></svg>
@@ -81,11 +85,11 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs font-semibold uppercase tracking-[0.18em] text-white/30 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-3 border-t border-line pt-6 text-xs font-semibold uppercase tracking-[0.18em] text-faint sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 X1 da Norte. Todos os direitos reservados.</p>
           <p>
             Desenvolvido por{" "}
-            <a href="https://devleaoagencia.netlify.app/" target="_blank" rel="noopener noreferrer" className="text-[#D9A404] transition hover:text-white">
+            <a href="https://devleaoagencia.netlify.app/" target="_blank" rel="noopener noreferrer" className="text-gold transition hover:text-ink-strong">
               DevLeão
             </a>
           </p>

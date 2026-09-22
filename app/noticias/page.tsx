@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { CapaNoticia } from "../components/CapaNoticia";
 import { SiteFooter, SiteHeader } from "../components/SiteChrome";
 import { StickyAdBar } from "../components/StickyAdBar";
-import { SITE_URL } from "../site";
+import { NEXT_EVENT, SITE_URL } from "../site";
 import { formatarData, noticiasPublicadas } from "./noticias";
 
 export const metadata: Metadata = {
@@ -15,110 +15,181 @@ export const metadata: Metadata = {
     type: "website",
     url: `${SITE_URL}/noticias`,
     title: "Notícias do X1 da Norte",
-    description:
-      "Resultados, cards confirmados e bastidores de cada edição do X1 da Norte.",
+    description: "Resultados, cards confirmados e bastidores de cada edição do X1 da Norte.",
   },
 };
 
 export default function NoticiasPage() {
-  const [destaque, ...demais] = noticiasPublicadas;
+  const [lead, ...restantes] = noticiasPublicadas;
+  const manchetes = noticiasPublicadas.slice(0, 6);
 
   return (
-    <main className="min-h-screen bg-[#0A0A0A] pb-[92px] font-[family-name:var(--font-tag)] text-[#F5F5F5] selection:bg-[#D9A404] selection:text-black md:pb-[118px]">
-      <div className="border-b-4 border-[#D9A404] bg-black">
+    <main className="min-h-screen bg-bg pb-[92px] font-[family-name:var(--font-tag)] text-ink selection:bg-gold selection:text-on-gold md:pb-[118px]">
+      <div className="bg-bg-deep">
         <SiteHeader />
-        <div className="mx-auto max-w-7xl px-6 pb-16 pt-4 lg:px-8">
+        <div className="mx-auto max-w-7xl px-6 pb-10 pt-2 lg:px-8">
           <div className="flex items-center gap-4">
-            <span className="h-3 w-3 bg-[#D9A404] pulse-dot" />
-            <p className="text-xs font-bold uppercase tracking-[0.4em] text-white/50">Cobertura oficial</p>
+            <span className="h-3 w-3 bg-gold pulse-dot" />
+            <p className="text-xs font-bold uppercase tracking-[0.4em] text-faint">Cobertura oficial</p>
           </div>
-          <h1 className="mt-4 font-[family-name:var(--font-display)] text-6xl leading-[0.85] text-white md:text-8xl">
-            NOTÍCIAS DA <span className="text-[#D9A404]">NORTE</span>
+          <h1 className="mt-4 font-[family-name:var(--font-display)] text-6xl leading-[0.85] text-ink-strong md:text-8xl">
+            NOTÍCIAS DA <span className="text-gold">NORTE</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-base leading-7 text-white/65 md:text-lg">
-            Tudo o que acontece na liga: cards confirmados, resultados de cada edição e o caminho dos cinturões do Rei e da Rainha da Norte.
-          </p>
         </div>
       </div>
 
-      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
+      {/* Faixa de últimas — dá cara de redação */}
+      {manchetes.length > 0 ? (
+        <div className="ticker-wrap flex items-stretch overflow-hidden border-y-2 border-gold bg-gold">
+          <p className="z-10 flex shrink-0 items-center bg-bg-deep px-5 text-xs font-bold uppercase tracking-[0.3em] text-gold">
+            Últimas
+          </p>
+          <div className="relative flex-1 overflow-hidden py-3">
+            <div className="ticker">
+              {[...manchetes, ...manchetes].map((noticia, i) => (
+                <Link
+                  key={`${noticia.slug}-${i}`}
+                  href={`/noticias/${noticia.slug}`}
+                  className="flex shrink-0 items-center gap-3 px-6 text-sm font-bold uppercase tracking-[0.12em] text-on-gold transition hover:opacity-70"
+                >
+                  <span aria-hidden="true" className="h-1.5 w-1.5 bg-on-gold" />
+                  {noticia.titulo}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      <div className="mx-auto max-w-7xl px-6 py-14 lg:px-8">
         {noticiasPublicadas.length === 0 ? (
-          <p className="text-white/40">Em breve: as notícias da liga aparecem aqui.</p>
+          <p className="text-faint">Em breve: as notícias da liga aparecem aqui.</p>
         ) : (
-          <>
-            <Link href={`/noticias/${destaque.slug}`} className="group block">
-              <article className="grid gap-px overflow-hidden bg-white/10 lg:grid-cols-[1.05fr_.95fr]">
-                <div className="relative min-h-[300px] overflow-hidden bg-[#0e0e0e] md:min-h-[420px]">
-                  {destaque.imagem ? (
-                    <Image
-                      src={destaque.imagem}
-                      alt={destaque.imagemAlt ?? destaque.titulo}
-                      width={1200}
-                      height={900}
+          <div className="grid gap-10 lg:grid-cols-[1.55fr_1fr] lg:gap-12">
+            {/* Coluna principal */}
+            <div>
+              <Link href={`/noticias/${lead.slug}`} className="group block">
+                <article className="relative isolate overflow-hidden border-2 border-gold">
+                  <div className="relative aspect-[16/11] md:aspect-[16/9]">
+                    <CapaNoticia
+                      noticia={lead}
                       priority
-                      className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                      sizes={{ width: 1400, height: 800 }}
+                      className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
                     />
-                  ) : null}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-                  <p className="absolute left-0 top-0 bg-[#D9A404] px-5 py-2 text-xs font-bold uppercase tracking-[0.3em] text-black">
-                    Destaque
-                  </p>
-                </div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-transparent" />
+                  </div>
 
-                <div className="flex flex-col justify-center bg-[#0e0e0e] p-8 md:p-10">
-                  <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#D9A404]">
-                    {destaque.categoria}
-                    {destaque.edicao ? ` · ${destaque.edicao}ª edição` : ""}
-                  </p>
-                  <h2 className="mt-3 font-[family-name:var(--font-display)] text-4xl leading-[0.95] text-white transition group-hover:text-[#D9A404] md:text-5xl">
-                    {destaque.titulo}
-                  </h2>
-                  <p className="mt-5 max-w-xl text-base leading-7 text-white/60">{destaque.resumo}</p>
-                  <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-white/35">
-                    <time dateTime={destaque.data}>{formatarData(destaque.data)}</time>
-                  </p>
-                  <span className="skew-tag mt-7 w-fit border-2 border-[#D9A404] px-7 py-3 text-xs font-bold uppercase tracking-[0.2em] text-[#D9A404] transition group-hover:bg-[#D9A404] group-hover:text-black">
-                    Ler notícia
-                  </span>
-                </div>
-              </article>
-            </Link>
+                  <div className="on-photo absolute inset-x-0 bottom-0 p-6 md:p-8">
+                    <p className="mb-4 inline-flex bg-gold px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.24em] keep-gold">
+                      {lead.categoria}
+                      {lead.edicao ? ` · ${lead.edicao}ª edição` : ""}
+                    </p>
+                    <h2 className="font-[family-name:var(--font-display)] text-4xl leading-[0.92] md:text-6xl">
+                      {lead.titulo}
+                    </h2>
+                    <p className="muted-on-photo mt-4 max-w-2xl text-sm leading-6 md:text-base md:leading-7">
+                      {lead.resumo}
+                    </p>
+                    <p className="muted-on-photo mt-5 text-xs font-bold uppercase tracking-[0.2em]">
+                      <time dateTime={lead.data}>{formatarData(lead.data)}</time>
+                    </p>
+                  </div>
+                </article>
+              </Link>
 
-            {demais.length > 0 && (
-              <div className="mt-px grid gap-px bg-white/10 md:grid-cols-2 lg:grid-cols-3">
-                {demais.map((noticia) => (
-                  <Link key={noticia.slug} href={`/noticias/${noticia.slug}`} className="group block bg-[#0e0e0e]">
-                    <article className="flex h-full flex-col">
-                      {noticia.imagem ? (
-                        <div className="relative aspect-[16/10] overflow-hidden">
-                          <Image
-                            src={noticia.imagem}
-                            alt={noticia.imagemAlt ?? noticia.titulo}
-                            width={800}
-                            height={500}
-                            className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
+              {restantes.length > 0 ? (
+                <>
+                  <div className="mt-12 flex items-center gap-4">
+                    <h2 className="font-[family-name:var(--font-display)] text-3xl text-ink-strong">
+                      MAIS NOTÍCIAS
+                    </h2>
+                    <span className="h-px flex-1 bg-line" />
+                  </div>
+
+                  <div className="mt-6 divide-y divide-line border-y border-line">
+                    {restantes.map((noticia, i) => (
+                      <Link
+                        key={noticia.slug}
+                        href={`/noticias/${noticia.slug}`}
+                        className="group grid grid-cols-[auto_1fr] items-start gap-5 py-6 transition sm:grid-cols-[auto_120px_1fr]"
+                      >
+                        <span className="font-[family-name:var(--font-display)] text-3xl leading-none text-faint transition group-hover:text-gold">
+                          {String(i + 2).padStart(2, "0")}
+                        </span>
+
+                        <div className="hidden aspect-[4/3] overflow-hidden bg-surface sm:block">
+                          <CapaNoticia
+                            noticia={noticia}
+                            sizes={{ width: 320, height: 240 }}
+                            className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.06]"
                           />
                         </div>
-                      ) : null}
-                      <div className="flex flex-1 flex-col p-7">
-                        <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#D9A404]">
-                          {noticia.categoria}
-                          {noticia.edicao ? ` · ${noticia.edicao}ª edição` : ""}
-                        </p>
-                        <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl leading-[0.95] text-white transition group-hover:text-[#D9A404]">
-                          {noticia.titulo}
-                        </h2>
-                        <p className="mt-4 flex-1 text-sm leading-6 text-white/55">{noticia.resumo}</p>
-                        <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-white/30">
-                          <time dateTime={noticia.data}>{formatarData(noticia.data)}</time>
-                        </p>
-                      </div>
-                    </article>
-                  </Link>
-                ))}
+
+                        <div className="min-w-0">
+                          <p className="text-[11px] font-bold uppercase tracking-[0.26em] text-gold">
+                            {noticia.categoria}
+                            {noticia.edicao ? ` · ${noticia.edicao}ª edição` : ""}
+                          </p>
+                          <h3 className="mt-2 font-[family-name:var(--font-display)] text-2xl leading-tight text-ink-strong transition group-hover:text-gold md:text-3xl">
+                            {noticia.titulo}
+                          </h3>
+                          <p className="mt-2 line-clamp-2 text-sm leading-6 text-muted">{noticia.resumo}</p>
+                          <p className="mt-3 text-[11px] font-bold uppercase tracking-[0.2em] text-faint">
+                            <time dateTime={noticia.data}>{formatarData(noticia.data)}</time>
+                          </p>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                </>
+              ) : null}
+            </div>
+
+            {/* Barra lateral */}
+            <aside className="lg:sticky lg:top-8 lg:self-start">
+              <div className="border-2 border-gold bg-surface p-7">
+                <p className="text-xs font-bold uppercase tracking-[0.3em] text-gold">Próximo evento</p>
+                <p className="mt-3 font-[family-name:var(--font-display)] text-5xl leading-none text-ink-strong">
+                  01.11.26
+                </p>
+                <p className="mt-3 text-sm leading-6 text-muted">
+                  {NEXT_EVENT.venue} · {NEXT_EVENT.city}/{NEXT_EVENT.state}
+                  <br />
+                  Domingo, das 16h às 20h
+                </p>
+                <Link
+                  href="/noticias/4a-edicao-x1-da-norte-01-11-2026"
+                  className="skew-tag mt-6 inline-flex bg-gold px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] text-on-gold transition hover:bg-ink-strong hover:text-bg"
+                >
+                  Ver detalhes
+                </Link>
               </div>
-            )}
-          </>
+
+              <div className="mt-px border border-line bg-surface p-7">
+                <p className="text-xs font-bold uppercase tracking-[0.3em] text-gold">Por edição</p>
+                <div className="mt-5 grid gap-4">
+                  {noticiasPublicadas
+                    .filter((n) => n.edicao)
+                    .sort((a, b) => (b.edicao ?? 0) - (a.edicao ?? 0))
+                    .map((noticia) => (
+                      <Link
+                        key={noticia.slug}
+                        href={`/noticias/${noticia.slug}`}
+                        className="group flex items-baseline gap-3"
+                      >
+                        <span className="font-[family-name:var(--font-display)] text-2xl leading-none text-gold">
+                          {noticia.edicao}ª
+                        </span>
+                        <span className="text-sm leading-6 text-muted transition group-hover:text-gold">
+                          {noticia.titulo}
+                        </span>
+                      </Link>
+                    ))}
+                </div>
+              </div>
+            </aside>
+          </div>
         )}
       </div>
 

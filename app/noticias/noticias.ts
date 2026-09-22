@@ -6,14 +6,15 @@
 // 3. Enquanto estiver escrevendo, deixe `rascunho: true` — a notícia não aparece
 //    no site nem no Google. Quando estiver pronta, apague essa linha.
 //
-// IMPORTANTE: as notícias das edições 1, 2 e 3 estão como rascunho porque
-// faltam os dados reais (datas, placares, local). Preencha antes de publicar.
+// As datas das edições 1, 2 e 3 são aproximadas: ajuste para as datas reais.
 
 export type Bloco =
   | { tipo: "paragrafo"; texto: string }
   | { tipo: "subtitulo"; texto: string }
   | { tipo: "lista"; itens: string[] }
-  | { tipo: "destaque"; texto: string };
+  | { tipo: "destaque"; texto: string }
+  | { tipo: "placar"; casa: string; visitante: string; resultado: string; nota?: string }
+  | { tipo: "foto"; src: string; alt: string; legenda?: string };
 
 export type Noticia = {
   slug: string;
@@ -35,40 +36,46 @@ export type Noticia = {
 export const noticias: Noticia[] = [
   {
     slug: "4a-edicao-x1-da-norte-01-11-2026",
-    titulo: "4ª edição do X1 da Norte é marcada para 1º de novembro",
+    titulo: "4ª edição do X1 da Norte: 1º de novembro, na Arena Palestra",
     resumo:
-      "A próxima edição da liga já tem data confirmada. Cinturões do Rei e da Rainha da Norte em jogo, com card em construção e chamadas abertas.",
+      "A liga volta no dia 1º de novembro, das 16h às 20h, na Arena Palestra. Com o cinturão masculino vago e Rafaela defendendo o feminino, o card está em construção.",
     data: "2026-09-22",
     categoria: "Anúncio",
     edicao: 4,
-    imagem: "/confrontos/reidanorte.jpeg",
-    imagemAlt: "Vitinho, atual Rei da Norte, com o cinturão",
+    imagem: "/fundo2.jpg",
+    imagemAlt: "Atletas do X1 da Norte",
     conteudo: [
       {
         tipo: "paragrafo",
         texto:
-          "O X1 da Norte já tem data para a sua quarta edição: 1º de novembro de 2026, um domingo. A liga de X1 e X2 de futebol de Belo Horizonte volta com os dois cinturões em jogo — o do Rei da Norte e o da Rainha da Norte — e com o card ainda em construção.",
+          "O X1 da Norte marcou a sua quarta edição para o dia 1º de novembro de 2026, um domingo, das 16h às 20h, na Arena Palestra, em Belo Horizonte. Depois de três edições, a liga chega a esta com uma novidade que muda tudo: o cinturão masculino está vago.",
       },
       {
         tipo: "destaque",
-        texto: "4ª edição do X1 da Norte — domingo, 1º de novembro de 2026.",
+        texto: "4ª edição — domingo, 1º/11/2026, das 16h às 20h, na Arena Palestra.",
       },
-      { tipo: "subtitulo", texto: "Os donos dos cinturões" },
+      { tipo: "subtitulo", texto: "O trono masculino está vazio" },
       {
         tipo: "paragrafo",
         texto:
-          "Vitinho chega para a edição como Rei da Norte, dono do posto máximo da liga. No feminino, Rafaela defende o título de Rainha da Norte, conquistado na Arena Águia Dourada em cima de Maiza pelo placar de 4x1.",
+          "Victor, que conquistou o cinturão na terceira edição ao vencer Macedo por 6x1, abriu mão do título. Com isso, a quarta edição passa a valer um cinturão sem dono — qualquer um que entrar no card pode sair de lá como o novo Rei da Norte.",
       },
       {
         tipo: "paragrafo",
         texto:
-          "Os dois títulos só mudam de mão dentro da quadra. Quem quiser o cinturão precisa entrar no card e provar no jogo.",
+          "É a primeira vez na história da liga que o cinturão masculino entra em disputa aberta. Na prática, a fila do topo foi zerada.",
+      },
+      { tipo: "subtitulo", texto: "Rafaela defende o feminino" },
+      {
+        tipo: "paragrafo",
+        texto:
+          "No feminino a situação é outra. Rafaela segue como Rainha da Norte depois de vencer Maiza por 5x0 na terceira edição, num jogo em que foi superior do início ao fim. O cinturão dela continua em jogo e quem quiser tirá-lo precisa ir buscar dentro da quadra.",
       },
       { tipo: "subtitulo", texto: "Como entrar no card" },
       {
         tipo: "paragrafo",
         texto:
-          "As chamadas para a quarta edição estão abertas. Para se candidatar a uma vaga, o caminho é um só: gravar um vídeo com o desafio, publicar no Instagram marcando o perfil @x1_danorte e dizer o nome do jogador que se quer enfrentar. Também dá para chamar direto na DM.",
+          "As chamadas para a quarta edição estão abertas. O caminho é um só: gravar um vídeo com o desafio, publicar no Instagram marcando o perfil @x1_danorte e dizer o nome de quem se quer enfrentar. Também dá para chamar direto na DM.",
       },
       {
         tipo: "lista",
@@ -79,121 +86,322 @@ export const noticias: Noticia[] = [
           "Ou chame a organização direto na DM",
         ],
       },
-      { tipo: "subtitulo", texto: "O que ainda vem por aí" },
+      { tipo: "subtitulo", texto: "O que ainda vem" },
       {
         tipo: "paragrafo",
         texto:
-          "Local, horário e o card completo de duelos serão divulgados nas próximas semanas, aqui e no Instagram da liga. Esta página é atualizada a cada confirmação.",
+          "O card completo de duelos e a disputa de pênaltis, que já virou tradição nas últimas duas edições, serão divulgados nas próximas semanas, aqui e no Instagram da liga. Esta página é atualizada a cada confirmação.",
       },
     ],
   },
 
-  // ------------------------------------------------------------------
-  // RASCUNHOS — preencher com os dados reais antes de publicar.
-  // Apague a linha `rascunho: true` quando a notícia estiver pronta.
-  // ------------------------------------------------------------------
   {
-    slug: "3a-edicao-x1-da-norte-resumo",
-    titulo: "3ª edição do X1 da Norte: como foi",
+    slug: "victor-abre-mao-do-cinturao-rei-da-norte",
+    titulo: "Victor abre mão do cinturão e o Rei da Norte fica sem dono",
     resumo:
-      "Retrospecto completo da terceira edição da liga — os duelos, os resultados e o que ficou decidido na quadra.",
-    data: "2026-07-01",
-    categoria: "Edição",
+      "Campeão na terceira edição depois de vencer Macedo por 6x1, Victor entregou o título. O cinturão masculino entra vago na 4ª edição.",
+    data: "2026-09-20",
+    categoria: "Atletas",
+    imagem: "/noticias/edicao3-victor-campeao.jpg",
+    imagemAlt: "Victor com o cinturão do Rei da Norte, ao lado de Macedo",
+    conteudo: [
+      {
+        tipo: "paragrafo",
+        texto:
+          "Victor não é mais o Rei da Norte. O atleta que conquistou o cinturão masculino na terceira edição, ao vencer Macedo por 6x1 num dos duelos mais aguardados da história da liga, decidiu abrir mão do título.",
+      },
+      {
+        tipo: "paragrafo",
+        texto:
+          "A decisão deixa o posto máximo do X1 da Norte vago pela primeira vez. Nas três edições anteriores, o cinturão sempre teve dono: Marlon foi o primeiro Rei da Norte, na edição de estreia, e Victor assumiu o posto na terceira.",
+      },
+      {
+        tipo: "destaque",
+        texto: "Pela primeira vez, o cinturão masculino entra em disputa sem dono.",
+      },
+      { tipo: "subtitulo", texto: "O que muda na 4ª edição" },
+      {
+        tipo: "paragrafo",
+        texto:
+          "Com o título vago, a quarta edição deixa de ser uma defesa e passa a ser uma disputa aberta. Quem entrar no card do dia 1º de novembro, na Arena Palestra, briga por um cinturão que não pertence a ninguém.",
+      },
+      {
+        tipo: "paragrafo",
+        texto:
+          "No feminino nada muda: Rafaela segue como Rainha da Norte e defende o cinturão conquistado em cima de Maiza.",
+      },
+    ],
+  },
+
+  {
+    slug: "3a-edicao-x1-da-norte-resultados",
+    titulo: "3ª edição: Victor bate Macedo e leva o cinturão, Rafaela atropela no feminino",
+    resumo:
+      "A maior edição até aqui teve os dois cinturões decididos, um X2 valendo R$ 2.000 e a pipoca de Mendigo nos pênaltis, que entregou o título a Lekão.",
+    data: "2026-08-10",
+    categoria: "Resultados",
     edicao: 3,
-    rascunho: true,
+    imagem: "/noticias/edicao3-rafaela-campea.jpg",
+    imagemAlt: "Rafaela com o cinturão de Rainha da Norte",
     conteudo: [
       {
         tipo: "paragrafo",
         texto:
-          "PREENCHER: abertura com data, local e o clima da noite. Duas ou três frases dizendo o que essa edição teve de mais marcante.",
+          "A terceira edição do X1 da Norte foi a mais pesada da história da liga. Os dois cinturões foram decididos na mesma noite, teve X2 valendo R$ 2.000 e a disputa de pênaltis entregou uma das maiores viradas já vistas na competição.",
       },
-      { tipo: "subtitulo", texto: "Os duelos" },
+
+      { tipo: "subtitulo", texto: "Cinturão masculino: Victor x Macedo" },
       {
         tipo: "paragrafo",
-        texto: "PREENCHER: lista dos confrontos e como cada um se desenrolou.",
+        texto:
+          "Depois de muita provocação e treta entre os dois, Victor e Macedo entraram em quadra com R$ 3.500 de cada lado na mesa. Não teve jogo. Victor abriu 4x1 ainda no primeiro tempo e ampliou para 6x1 no segundo, levando o dinheiro todo e o cinturão para casa.",
       },
-      { tipo: "subtitulo", texto: "Resultados" },
       {
-        tipo: "lista",
-        itens: [
-          "PREENCHER: Jogador x Jogador — placar",
-          "PREENCHER: Jogador x Jogador — placar",
-        ],
+        tipo: "placar",
+        casa: "Victor",
+        visitante: "Macedo",
+        resultado: "6 x 1",
+        nota: "Valendo o cinturão masculino e R$ 3.500 de cada lado",
       },
-      { tipo: "subtitulo", texto: "O que ficou" },
+      {
+        tipo: "foto",
+        src: "/noticias/edicao3-victor-x-macedo.jpg",
+        alt: "Jogadores em quadra antes do duelo pelo cinturão masculino",
+        legenda: "Em quadra, antes do duelo que valeu o cinturão masculino.",
+      },
+
+      { tipo: "subtitulo", texto: "Cinturão feminino: Rafaela x Maiza" },
       {
         tipo: "paragrafo",
-        texto: "PREENCHER: quem saiu com o cinturão e o que muda para a próxima edição.",
+        texto:
+          "Num show de habilidade, Rafaela venceu Maiza sem sustos. A adversária até tentou equilibrar o jogo, mas Rafaela foi superior do começo ao fim, jogando muita bola e criando lances bonitos. Terminou 5x0 e o cinturão feminino ficou com ela.",
+      },
+      {
+        tipo: "placar",
+        casa: "Rafaela",
+        visitante: "Maiza",
+        resultado: "5 x 0",
+        nota: "Valendo o cinturão feminino",
+      },
+      {
+        tipo: "foto",
+        src: "/noticias/edicao3-rafaela-campea.jpg",
+        alt: "Rafaela com o cinturão de Rainha da Norte",
+        legenda: "Rafaela com o cinturão de Rainha da Norte.",
+      },
+
+      { tipo: "subtitulo", texto: "X2: Aposentados x Roma" },
+      {
+        tipo: "paragrafo",
+        texto:
+          "No X2 valendo R$ 2.000, o time dos Aposentados — com Lekão, Wilker e Jacaré — levou a melhor sobre o time do Roma e venceu por 3x1.",
+      },
+      {
+        tipo: "placar",
+        casa: "Aposentados",
+        visitante: "Roma",
+        resultado: "3 x 1",
+        nota: "X2 valendo R$ 2.000",
+      },
+      {
+        tipo: "foto",
+        src: "/noticias/edicao3-x2-vencedores.jpg",
+        alt: "Time dos Aposentados comemorando a vitória no X2",
+        legenda: "Os Aposentados levaram os R$ 2.000 do X2.",
+      },
+
+      { tipo: "subtitulo", texto: "Pênaltis: a pipoca do Mendigo" },
+      {
+        tipo: "paragrafo",
+        texto:
+          "A final da disputa de pênaltis entre Mendigo e Lekão virou história. Mendigo abriu 3x1 e teve a chance de fechar, mas foi cavar o pênalti — e a partir dali errou todas as cobranças seguintes. Lekão virou para 4x3 e ficou com o título, numa das maiores pipocas já vistas no X1 da Norte.",
+      },
+      {
+        tipo: "paragrafo",
+        texto:
+          "Foi o segundo vice-campeonato seguido de Mendigo nos pênaltis. Lekão levou para casa um kit dos patrocinadores, com kit de churrasco e R$ 200 no Pix.",
+      },
+      {
+        tipo: "placar",
+        casa: "Lekão",
+        visitante: "Mendigo",
+        resultado: "4 x 3",
+        nota: "Final da disputa de pênaltis, depois de Mendigo abrir 3x1",
+      },
+      {
+        tipo: "foto",
+        src: "/noticias/edicao3-penaltis-campeao.jpg",
+        alt: "Lekão, campeão da disputa de pênaltis da terceira edição",
+        legenda: "Lekão, campeão dos pênaltis, com o kit dos patrocinadores.",
       },
     ],
   },
+
   {
-    slug: "2a-edicao-x1-da-norte-resumo",
-    titulo: "2ª edição do X1 da Norte: como foi",
+    slug: "2a-edicao-x1-da-norte-resultados",
+    titulo: "2ª edição: Jacaré vence o jogo mais equilibrado e Salles atropela",
     resumo:
-      "Retrospecto completo da segunda edição da liga — os duelos, os resultados e o que ficou decidido na quadra.",
-    data: "2026-06-01",
-    categoria: "Edição",
+      "Jacaré e Gustavo fizeram o melhor jogo da noite. Salles passou por cima de Galinha e garantiu vaga na disputa do cinturão. Nos pênaltis, Gustavo levou o título.",
+    data: "2026-07-01",
+    categoria: "Resultados",
     edicao: 2,
-    rascunho: true,
+    imagem: "/noticias/edicao2-jacare-vencedor.jpg",
+    imagemAlt: "Jacaré e Gustavo com os troféus do duelo da segunda edição",
     conteudo: [
       {
         tipo: "paragrafo",
         texto:
-          "PREENCHER: abertura com data, local e o clima da noite. Duas ou três frases dizendo o que essa edição teve de mais marcante.",
+          "A segunda edição do X1 da Norte teve de tudo: um jogo disputado até o último minuto, um atropelo e a estreia da disputa de pênaltis, que viraria tradição na liga.",
       },
-      { tipo: "subtitulo", texto: "Os duelos" },
+
+      { tipo: "subtitulo", texto: "Jacaré x Gustavo: o jogo da noite" },
       {
         tipo: "paragrafo",
-        texto: "PREENCHER: lista dos confrontos e como cada um se desenrolou.",
+        texto:
+          "Foi o duelo mais equilibrado da edição e lindo de ver — competido até o fim. Jacaré abriu 2x0, Gustavo veio por cima e virou. No segundo tempo o jogo seguiu no vai e vem, com Gustavo chegando ao empate, até Jacaré deslanchar na reta final e fechar o placar em 6x3, num show de futebol. Levou R$ 1.000 para casa.",
       },
-      { tipo: "subtitulo", texto: "Resultados" },
       {
-        tipo: "lista",
-        itens: [
-          "PREENCHER: Jogador x Jogador — placar",
-          "PREENCHER: Jogador x Jogador — placar",
-        ],
+        tipo: "placar",
+        casa: "Jacaré",
+        visitante: "Gustavo",
+        resultado: "6 x 3",
+        nota: "Valendo R$ 1.000",
       },
-      { tipo: "subtitulo", texto: "O que ficou" },
+      {
+        tipo: "foto",
+        src: "/noticias/edicao2-jacare-x-gustavo.jpg",
+        alt: "Jacaré e Gustavo antes do duelo",
+        legenda: "Jacaré e Gustavo fizeram o jogo mais equilibrado da noite.",
+      },
+
+      { tipo: "subtitulo", texto: "Salles x Galinha: atropelo" },
       {
         tipo: "paragrafo",
-        texto: "PREENCHER: quem saiu com o cinturão e o que muda para a próxima edição.",
+        texto:
+          "O primeiro tempo terminou 2x1 e ainda dava jogo. No segundo, Salles não deu chance: fechou em 10x3 e, além dos R$ 1.000, garantiu a oportunidade de disputar o jogo valendo cinturão na edição seguinte.",
+      },
+      {
+        tipo: "placar",
+        casa: "Salles",
+        visitante: "Galinha",
+        resultado: "10 x 3",
+        nota: "Valendo R$ 1.000 e vaga na disputa do cinturão",
+      },
+      {
+        tipo: "foto",
+        src: "/noticias/edicao2-salles-vencedor.jpg",
+        alt: "Salles com o troféu do duelo",
+        legenda: "Salles garantiu a vaga na disputa do cinturão.",
+      },
+
+      { tipo: "subtitulo", texto: "Pênaltis: Gustavo campeão" },
+      {
+        tipo: "paragrafo",
+        texto:
+          "A edição estreou o campeonato de pênaltis, e a final foi entre Mendigo e Gustavo. Gustavo levou o título; Mendigo ficou com o vice — o primeiro de dois seguidos.",
+      },
+      {
+        tipo: "placar",
+        casa: "Gustavo",
+        visitante: "Mendigo",
+        resultado: "Campeão",
+        nota: "Final da disputa de pênaltis",
+      },
+      {
+        tipo: "foto",
+        src: "/noticias/edicao2-penaltis-campeao.jpg",
+        alt: "Campeão da disputa de pênaltis da segunda edição",
+        legenda: "A estreia da disputa de pênaltis, que virou tradição na liga.",
+      },
+      {
+        tipo: "foto",
+        src: "/noticias/edicao2-torcida.jpg",
+        alt: "Torcida presente na segunda edição do X1 da Norte",
+        legenda: "A torcida na segunda edição.",
       },
     ],
   },
+
   {
-    slug: "1a-edicao-x1-da-norte-resumo",
-    titulo: "1ª edição do X1 da Norte: onde tudo começou",
+    slug: "1a-edicao-x1-da-norte-resultados",
+    titulo: "1ª edição: Marlon é o primeiro Rei da Norte",
     resumo:
-      "A estreia da liga: como nasceu o X1 da Norte, quem entrou na primeira quadra e o que ficou dessa primeira noite.",
-    data: "2026-05-01",
-    categoria: "Edição",
+      "A estreia da liga teve três duelos, R$ 1.000 por jogo e Marlon levando R$ 2.000 e o primeiro cinturão da história do X1 da Norte.",
+    data: "2026-06-01",
+    categoria: "Resultados",
     edicao: 1,
-    rascunho: true,
+    imagem: "/noticias/edicao1-marlon-campeao.jpg",
+    imagemAlt: "Marlon com o primeiro cinturão de Rei da Norte",
     conteudo: [
       {
         tipo: "paragrafo",
         texto:
-          "PREENCHER: como surgiu a ideia do X1 da Norte, quem organizou e o que se queria com a primeira edição.",
+          "A primeira edição do X1 da Norte colocou três duelos em quadra, com R$ 1.000 em jogo em cada um, e terminou coroando o primeiro Rei da Norte da história da liga.",
       },
-      { tipo: "subtitulo", texto: "A primeira quadra" },
+
+      { tipo: "subtitulo", texto: "Rodrigo x Euller" },
       {
         tipo: "paragrafo",
-        texto: "PREENCHER: data, local, quantos jogadores e o clima da estreia.",
+        texto:
+          "Euller abriu o placar, Rodrigo buscou o empate e Euller voltou à frente logo depois. O jogo ficou pegado até o apito final, com Euller segurando a vantagem e levando os R$ 1.000 para casa.",
       },
-      { tipo: "subtitulo", texto: "Resultados" },
       {
-        tipo: "lista",
-        itens: [
-          "PREENCHER: Jogador x Jogador — placar",
-          "PREENCHER: Jogador x Jogador — placar",
-        ],
+        tipo: "placar",
+        casa: "Euller",
+        visitante: "Rodrigo",
+        resultado: "Vitória de Euller",
+        nota: "Valendo R$ 1.000",
       },
-      { tipo: "subtitulo", texto: "O que ficou" },
+      {
+        tipo: "foto",
+        src: "/noticias/edicao1-euller-x-rodrigo.jpg",
+        alt: "Euller e Rodrigo no duelo de abertura da primeira edição",
+        legenda: "Euller e Rodrigo abriram a história do X1 da Norte.",
+      },
+
+      { tipo: "subtitulo", texto: "Mateus x Victor" },
       {
         tipo: "paragrafo",
-        texto: "PREENCHER: o que a primeira edição deixou como base para as seguintes.",
+        texto:
+          "Victor começou ganhando, Mateus empatou e o jogo ficou equilibrado, indo de lá para cá sem que ninguém abrisse vantagem. No segundo tempo Victor fez mais dois e fechou em 3x1, ficando com os R$ 1.000.",
+      },
+      {
+        tipo: "placar",
+        casa: "Victor",
+        visitante: "Mateus",
+        resultado: "3 x 1",
+        nota: "Valendo R$ 1.000",
+      },
+      {
+        tipo: "foto",
+        src: "/noticias/edicao1-victor-vencedor.jpg",
+        alt: "Victor vencedor do duelo contra Mateus",
+        legenda: "Victor venceu o segundo duelo da noite.",
+      },
+
+      { tipo: "subtitulo", texto: "Marlon x Galinha: nasce o primeiro Rei" },
+      {
+        tipo: "paragrafo",
+        texto:
+          "O primeiro tempo foi bem disputado, com o estreante Galinha surpreendendo todo mundo na sua primeira vez na modalidade. Marlon abriu o placar e Galinha buscou o empate.",
+      },
+      {
+        tipo: "paragrafo",
+        texto:
+          "No segundo tempo, porém, Marlon engoliu o adversário e abriu 5x1. A partida não chegou ao fim: Galinha teve problemas de saúde e o jogo foi encerrado mais cedo. Marlon se consagrou campeão e primeiro Rei da Norte, levando R$ 2.000.",
+      },
+      {
+        tipo: "placar",
+        casa: "Marlon",
+        visitante: "Galinha",
+        resultado: "5 x 1",
+        nota: "Jogo encerrado antes do fim; Marlon campeão e primeiro Rei da Norte, com R$ 2.000",
+      },
+      {
+        tipo: "foto",
+        src: "/noticias/edicao1-marlon-campeao.jpg",
+        alt: "Marlon com o primeiro cinturão de Rei da Norte",
+        legenda: "Marlon, o primeiro Rei da Norte da história da liga.",
       },
     ],
   },

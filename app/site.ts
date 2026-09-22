@@ -17,8 +17,11 @@ export const SITE = {
 // Próximo evento — mantenha em sincronia com NEXT_EVENT_DATE em app/page.tsx.
 export const NEXT_EVENT = {
   name: "X1 da Norte — 4ª Edição",
-  startDate: "2026-11-01T00:00:00-03:00",
-  venue: "Arena Águia Dourada",
+  startDate: "2026-11-01T16:00:00-03:00",
+  endDate: "2026-11-01T20:00:00-03:00",
+  venue: "Arena Palestra",
+  // TODO: trocar pelo endereço completo (rua, número, bairro) quando tiver.
   city: "Belo Horizonte",
   state: "MG",
+  mapa: "https://share.google/Sb3qKag6TqqaaUNog",
 } as const;

@@ -1,28 +1,77 @@
 @import "tailwindcss";
 
+/* ===================================================================
+   PALETA / TEMAS
+   O tema escuro é o padrão da marca. O tema claro usa branco, preto
+   e o mesmo dourado. Trocar uma cor aqui muda o site inteiro.
+   =================================================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* dourado da marca: igual nos dois temas */
+  --gold: #d9a404;
+  --gold-soft: #f2b705;
+  --on-gold: #000000;
+
+  /* tema escuro (padrão) */
+  --bg: #0a0a0a;
+  --bg-deep: #000000;
+  --surface: #0e0e0e;
+  --surface-hover: #000000;
+  --ink: #f5f5f5;
+  --ink-strong: #ffffff;
+  --muted: rgba(255, 255, 255, 0.62);
+  --faint: rgba(255, 255, 255, 0.35);
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.25);
+  --veil: rgba(255, 255, 255, 0.05);
+  --shade: 0, 0, 0;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #f4f1ea;
+  --bg-deep: #ffffff;
+  --surface: #ffffff;
+  --surface-hover: #fbf7ec;
+  --ink: #12100b;
+  --ink-strong: #000000;
+  --muted: rgba(18, 16, 11, 0.7);
+  --faint: rgba(18, 16, 11, 0.45);
+  --line: rgba(18, 16, 11, 0.14);
+  --line-strong: rgba(18, 16, 11, 0.3);
+  --veil: rgba(18, 16, 11, 0.04);
+  --shade: 255, 255, 255;
+  color-scheme: light;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-bg: var(--bg);
+  --color-bg-deep: var(--bg-deep);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-ink: var(--ink);
+  --color-ink-strong: var(--ink-strong);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-veil: var(--veil);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-on-gold: var(--on-gold);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Evita o "piscar" do tema errado enquanto a página carrega. */
+html {
+  background: var(--bg);
 }
 
 .fight-card {
@@ -52,7 +101,7 @@ body {
   z-index: 0;
   height: 34%;
   border-radius: 999px;
-  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.88), transparent 70%);
+  background: radial-gradient(ellipse at center, rgba(var(--shade), 0.88), transparent 70%);
   filter: blur(18px);
 }
 
@@ -71,7 +120,7 @@ body {
   filter:
     saturate(1.08)
     contrast(1.04)
-    drop-shadow(0 26px 36px rgba(0, 0, 0, 0.55));
+    drop-shadow(0 26px 36px rgba(var(--shade), 0.55));
 }
 
 .footer-icon-button {
@@ -80,10 +129,10 @@ body {
   width: 48px;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--line);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.05);
-  color: rgba(255, 255, 255, 0.76);
+  background: var(--veil);
+  color: var(--muted);
   transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, color 180ms ease;
 }
 
@@ -91,7 +140,7 @@ body {
   transform: translateY(-2px);
   border-color: rgba(217, 164, 4, 0.45);
   background: rgba(217, 164, 4, 0.1);
-  color: #d9a404;
+  color: var(--gold);
 }
 
 .footer-icon-button svg {
@@ -106,13 +155,13 @@ body {
 
 .footer-icon-button-gold {
   border-color: rgba(217, 164, 4, 0.45);
-  background: #d9a404;
-  color: #050505;
+  background: var(--gold);
+  color: var(--on-gold);
 }
 
 .footer-icon-button-gold:hover {
-  background: #f1c232;
-  color: #050505;
+  background: var(--gold-soft);
+  color: var(--on-gold);
 }
 
 .skew-tag {
@@ -255,4 +304,96 @@ body {
   50% {
     transform: translateY(-6px);
   }
+}
+
+/* ===================================================================
+   AJUSTES DO TEMA CLARO
+   O dourado claro some no branco, então no tema claro o degradê do
+   título usa tons mais fechados.
+   =================================================================== */
+
+:root[data-theme="light"] .gradient-text {
+  background-image: linear-gradient(90deg, #a87a02, #d9a404, #8a6302, #d9a404, #a87a02);
+}
+
+:root[data-theme="light"] .footer-icon-button {
+  color: var(--ink);
+}
+
+:root[data-theme="light"] .champion-frame::before {
+  filter: drop-shadow(0 0 5px rgba(217, 164, 4, 0.55));
+}
+
+/* Botão de troca de tema */
+.theme-toggle {
+  display: inline-flex;
+  height: 40px;
+  width: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--veil);
+  color: var(--ink);
+  transition: transform 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.theme-toggle svg {
+  height: 19px;
+  width: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+/* Texto e bordas sobre foto: o degradê escuro existe nos dois temas,
+   então aqui o branco é fixo — não segue o tema. */
+.on-photo,
+.on-photo * {
+  color: #ffffff;
+}
+
+.on-photo .muted-on-photo {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.on-photo .border-on-photo {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.on-photo .keep-gold {
+  color: var(--on-gold);
+}
+
+/* Faixa de últimas notícias */
+.ticker {
+  display: flex;
+  width: max-content;
+  animation: ticker-run 38s linear infinite;
+}
+
+.ticker-wrap:hover .ticker {
+  animation-play-state: paused;
+}
+
+@keyframes ticker-run {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker { animation: none; }
+}
+
+/* O vídeo de fundo é escuro: no tema claro ele precisa ficar mais discreto. */
+:root[data-theme="light"] .video-fundo {
+  opacity: 0.07;
 }

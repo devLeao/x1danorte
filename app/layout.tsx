@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Bebas_Neue, Oswald } from "next/font/google";
 import "./globals.css";
+import { scriptAntiPiscada } from "./components/ThemeToggle";
 import { SITE, SITE_URL } from "./site";
 
 const geistSans = Geist({
@@ -76,9 +77,9 @@ export const metadata: Metadata = {
     },
   },
   category: "sports",
-  // Cole aqui o código do Google Search Console (Outros métodos > Tag HTML),
-  // apenas o valor do content="...".
-  // verification: { google: "SEU_CODIGO_AQUI" },
+  verification: {
+    google: "i3934g5fhz-V87t4FJSzhxT3P23LSjaaLTXxqRXLbTo",
+  },
 };
 
 export default function RootLayout({
@@ -89,8 +90,13 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
+      data-theme="dark"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${bebasNeue.variable} ${oswald.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: scriptAntiPiscada }} />
+      </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
