@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Bebas_Neue, Oswald } from "next/font/google";
 import "./globals.css";
+import { SITE, SITE_URL } from "./site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,9 +24,61 @@ const oswald = Oswald({
   subsets: ["latin"],
 });
 
+const description =
+  "Liga oficial de X1 e X2 de futebol em Belo Horizonte (MG). Cinturão do Rei e da Rainha da Norte, confrontos, notícias e a próxima edição em 01/11/2026.";
+
 export const metadata: Metadata = {
-  title: "X1 da Norte",
-  description: "Ranking, confrontos e cinturão do X1 da Norte.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "X1 da Norte — Liga de X1 de futebol em Belo Horizonte (MG)",
+    template: "%s | X1 da Norte",
+  },
+  description,
+  applicationName: SITE.name,
+  keywords: [
+    "x1 da norte",
+    "x1 de futebol bh",
+    "x1 belo horizonte",
+    "x2 de futebol bh",
+    "campeonato de x1 mg",
+    "rei da norte",
+    "rainha da norte",
+    "arena águia dourada",
+  ],
+  authors: [{ name: SITE.name, url: SITE_URL }],
+  creator: SITE.name,
+  publisher: SITE.name,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    url: SITE_URL,
+    siteName: SITE.name,
+    title: "X1 da Norte — Aonde os brabos se encontram",
+    description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "X1 da Norte — Aonde os brabos se encontram",
+    description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+      "max-snippet": -1,
+    },
+  },
+  category: "sports",
+  // Cole aqui o código do Google Search Console (Outros métodos > Tag HTML),
+  // apenas o valor do content="...".
+  // verification: { google: "SEU_CODIGO_AQUI" },
 };
 
 export default function RootLayout({

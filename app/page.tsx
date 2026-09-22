@@ -1,8 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
+import { SiteFooter, SiteHeader } from "./components/SiteChrome";
+import { StickyAdBar } from "./components/StickyAdBar";
+import { formatarData, noticiasPublicadas } from "./noticias/noticias";
+import { NEXT_EVENT, SITE, SITE_URL } from "./site";
 
 const NEXT_EVENT_ANNOUNCED = false;
 
@@ -60,6 +65,60 @@ const partners = [
   { name: "Provernet", image: "/patrocinadores/provernet.png" },
 ];
 
+// Dados estruturados: ajudam o Google a entender que o site é de uma liga
+// esportiva e que existe um evento com data marcada.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SportsOrganization",
+      "@id": `${SITE_URL}/#organizacao`,
+      name: SITE.name,
+      url: SITE_URL,
+      logo: `${SITE_URL}/logo.png`,
+      description:
+        "Liga oficial de X1 e X2 de futebol em Belo Horizonte (MG), com os cinturões do Rei e da Rainha da Norte.",
+      sport: "Futebol",
+      areaServed: { "@type": "City", name: SITE.city, addressRegion: SITE.state },
+      email: SITE.email,
+      telephone: SITE.phone,
+      sameAs: [SITE.instagram, SITE.youtube],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#site`,
+      url: SITE_URL,
+      name: SITE.name,
+      inLanguage: "pt-BR",
+      publisher: { "@id": `${SITE_URL}/#organizacao` },
+    },
+    {
+      "@type": "SportsEvent",
+      name: NEXT_EVENT.name,
+      description:
+        "Quarta edição do X1 da Norte, com os cinturões do Rei e da Rainha da Norte em jogo.",
+      startDate: NEXT_EVENT.startDate,
+      eventStatus: "https://schema.org/EventScheduled",
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      sport: "Futebol",
+      url: `${SITE_URL}/noticias/4a-edicao-x1-da-norte-01-11-2026`,
+      image: `${SITE_URL}/opengraph-image`,
+      // Troque para o local definitivo assim que a arena estiver confirmada.
+      location: {
+        "@type": "Place",
+        name: `${NEXT_EVENT.city}, ${NEXT_EVENT.state}`,
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: NEXT_EVENT.city,
+          addressRegion: NEXT_EVENT.state,
+          addressCountry: "BR",
+        },
+      },
+      organizer: { "@id": `${SITE_URL}/#organizacao` },
+    },
+  ],
+};
+
 export default function X1DaNorteSite() {
   useEffect(() => {
     const instgrm = (window as unknown as { instgrm?: { Embeds: { process: () => void } } }).instgrm;
@@ -68,26 +127,14 @@ export default function X1DaNorteSite() {
 
   return (
     <main className="min-h-screen bg-[#0A0A0A] pb-[92px] font-[family-name:var(--font-tag)] text-[#F5F5F5] selection:bg-[#D9A404] selection:text-black md:pb-[118px]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
       {/* HERO */}
       <section className="relative isolate overflow-hidden border-b-4 border-[#D9A404] bg-black">
-        <header className="relative z-30 mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-6 lg:px-8">
-          <Image
-            src="/logo.png"
-            alt="Logo X1 da Norte"
-            width={200}
-            height={160}
-            priority
-            className="h-20 w-auto object-contain md:h-24"
-          />
-          <nav className="hidden gap-8 text-xs font-bold uppercase tracking-[0.28em] text-white/60 md:flex">
-            <a href="#save-the-date" className="transition hover:text-[#D9A404]">Save the date</a>
-            <a href="#evento" className="transition hover:text-[#D9A404]">A Liga</a>
-            <a href="#rei" className="transition hover:text-[#D9A404]">Rei da Norte</a>
-            <a href="#rainha" className="transition hover:text-[#D9A404]">Rainha da Norte</a>
-            <a href="#videos" className="transition hover:text-[#D9A404]">Vídeos</a>
-            <a href="#contato" className="transition hover:text-[#D9A404]">Contato</a>
-          </nav>
-        </header>
+        <SiteHeader />
 
         <div className="relative grid lg:grid-cols-[0.82fr_1.18fr]">
           <div className="relative z-20 flex flex-col justify-center px-6 pb-14 pt-4 lg:px-16 lg:pb-24 lg:pt-10">
@@ -177,10 +224,13 @@ export default function X1DaNorteSite() {
         <video
           className="absolute inset-0 h-full w-full object-cover opacity-15 grayscale"
           src="/fundo.mp4"
+          poster="/fundo-poster.jpg"
           autoPlay
           muted
           loop
           playsInline
+          preload="none"
+          aria-hidden="true"
         />
         <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
           <div className="flex items-center gap-4">
@@ -427,6 +477,49 @@ export default function X1DaNorteSite() {
         </section>
       )}
 
+      {/* NOTÍCIAS */}
+      <section id="noticias" className="border-t border-white/10 bg-black py-24">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div className="flex items-center gap-4">
+              <span className="h-3 w-3 bg-[#D9A404] pulse-dot" />
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.4em] text-white/50">Cobertura oficial</p>
+                <h2 className="mt-2 font-[family-name:var(--font-display)] text-6xl leading-[0.85] text-white md:text-8xl">
+                  NOTÍCIAS DA <span className="text-[#D9A404]">NORTE</span>
+                </h2>
+              </div>
+            </div>
+            <Link
+              href="/noticias"
+              className="skew-tag w-fit border-2 border-[#D9A404] px-7 py-3 text-xs font-bold uppercase tracking-[0.2em] text-[#D9A404] transition hover:bg-[#D9A404] hover:text-black"
+            >
+              Ver todas
+            </Link>
+          </div>
+
+          <div className="grid gap-px bg-white/10 md:grid-cols-3">
+            {noticiasPublicadas.slice(0, 3).map((noticia, index) => (
+              <Reveal key={noticia.slug} delay={index * 120}>
+                <Link href={`/noticias/${noticia.slug}`} className="group flex h-full flex-col bg-[#0e0e0e] p-8 transition hover:bg-black">
+                  <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#D9A404]">
+                    {noticia.categoria}
+                    {noticia.edicao ? ` · ${noticia.edicao}ª edição` : ""}
+                  </p>
+                  <h3 className="mt-3 font-[family-name:var(--font-display)] text-3xl leading-tight text-white transition group-hover:text-[#D9A404]">
+                    {noticia.titulo}
+                  </h3>
+                  <p className="mt-4 flex-1 text-sm leading-6 text-white/55">{noticia.resumo}</p>
+                  <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-white/30">
+                    <time dateTime={noticia.data}>{formatarData(noticia.data)}</time>
+                  </p>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* CONTATO */}
       <section id="contato" className="border-t border-white/10 bg-black py-24">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -493,50 +586,7 @@ export default function X1DaNorteSite() {
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer className="border-t border-white/10 bg-black">
-        <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-[1.15fr_.8fr_auto] lg:items-start">
-            <div>
-              <Image src="/logo.png" alt="Logo X1 da Norte" width={140} height={112} className="h-20 w-auto object-contain" />
-              <p className="mt-5 max-w-md text-sm leading-6 text-white/50">
-                X1 da Norte é duelo, cinturão e chamada pesada. Quem quer respeito precisa provar dentro da quadra.
-              </p>
-            </div>
-
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#D9A404]">Mapa</p>
-              <div className="mt-5 grid gap-3">
-                <a href="#save-the-date" className="text-sm font-bold uppercase tracking-[0.16em] text-white/55 transition hover:text-[#D9A404]">Save the date</a>
-                <a href="#evento" className="text-sm font-bold uppercase tracking-[0.16em] text-white/55 transition hover:text-[#D9A404]">A liga</a>
-                <a href="#rei" className="text-sm font-bold uppercase tracking-[0.16em] text-white/55 transition hover:text-[#D9A404]">Rei da Norte</a>
-                <a href="#rainha" className="text-sm font-bold uppercase tracking-[0.16em] text-white/55 transition hover:text-[#D9A404]">Rainha da Norte</a>
-                <a href="#contato" className="text-sm font-bold uppercase tracking-[0.16em] text-white/55 transition hover:text-[#D9A404]">Contato</a>
-              </div>
-            </div>
-
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#D9A404]">Contato</p>
-              <div className="mt-5 flex items-center gap-3">
-                <a href="https://www.instagram.com/x1_danorte/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="footer-icon-button">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" /></svg>
-                </a>
-                <a href="mailto:leandrofls16@gmail.com" aria-label="Email" className="footer-icon-button">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></svg>
-                </a>
-                <a href="https://wa.me/5531987373781" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="footer-icon-button footer-icon-button-gold">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19.5 6.2 16A8 8 0 1 1 9 18.2Z" /><path d="M9.2 8.8c.2-.5.4-.6.7-.6h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2.1.4-.1.6l-.4.5c.7 1.2 1.6 2.1 2.9 2.8l.5-.5c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.6v.5c0 .3-.1.5-.5.7-.5.2-1.1.4-1.8.3-3.4-.4-6.2-3.1-6.7-6.5-.1-.7.1-1.4.3-1.9Z" /></svg>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs font-semibold uppercase tracking-[0.18em] text-white/30 sm:flex-row sm:items-center sm:justify-between">
-            <p>© 2026 X1 da Norte. Todos os direitos reservados.</p>
-            <p>Desenvolvido por <a href="https://devleaoagencia.netlify.app/" target="_blank" rel="noopener noreferrer" className="text-[#D9A404] transition hover:text-white">DevLeão</a></p>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
 
       <StickyAdBar />
     </main>
@@ -685,60 +735,6 @@ function Reveal({
       style={{ transitionDelay: `${delay}ms` }}
     >
       {children}
-    </div>
-  );
-}
-
-function StickyAdBar() {
-  const [muted, setMuted] = useState(true);
-
-  return (
-    <div className="fixed inset-x-0 bottom-0 z-50 border-t-2 border-[#D9A404] bg-black">
-      <div className="mx-auto flex max-w-7xl items-center gap-3 px-3 py-2 md:gap-4 md:px-6 md:py-3">
-        <span className="hidden shrink-0 bg-[#D9A404] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-black sm:inline-flex">
-          Patrocinado
-        </span>
-
-        <a
-          href="https://wa.me/5531987373781"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Anuncie aqui: fale com a gente no WhatsApp"
-          className="relative flex-1 overflow-hidden border border-white/10 bg-[#0a0a0a] transition hover:border-[#D9A404]"
-        >
-          <video
-            className="block h-[56px] w-full object-contain md:hidden"
-            src="/anuncios.mp4"
-            autoPlay
-            muted={muted}
-            loop
-            playsInline
-          />
-          <video
-            className="hidden h-[76px] w-full object-contain md:block"
-            src="/videoparapc.mp4"
-            autoPlay
-            muted={muted}
-            loop
-            playsInline
-          />
-        </a>
-
-        <div className="hidden shrink-0 md:block">
-          <button
-            type="button"
-            onClick={() => setMuted((prev) => !prev)}
-            aria-label={muted ? "Ativar som do anúncio" : "Silenciar anúncio"}
-            className="footer-icon-button h-11 w-11"
-          >
-            {muted ? (
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" /><path d="m16 9 4 4M20 9l-4 4" /></svg>
-            ) : (
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" /><path d="M16 8a4 4 0 0 1 0 8" /><path d="M18.5 5.5a8 8 0 0 1 0 13" /></svg>
-            )}
-          </button>
-        </div>
-      </div>
     </div>
   );
 }
