@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CapaNoticia } from "../../components/CapaNoticia";
 import { SiteFooter, SiteHeader } from "../../components/SiteChrome";
 import { StickyAdBar } from "../../components/StickyAdBar";
 import { SITE, SITE_URL } from "../../site";
+import { medirImagem } from "../medidas";
 import { formatarData, getNoticia, noticias, noticiasPublicadas } from "../noticias";
 
 export function generateStaticParams() {
@@ -59,6 +59,7 @@ export default async function NoticiaPage({
   if (!noticia) notFound();
 
   const outras = noticiasPublicadas.filter((item) => item.slug !== noticia.slug).slice(0, 3);
+  const capa = noticia.imagem ? medirImagem(noticia.imagem) : null;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -118,16 +119,24 @@ export default async function NoticiaPage({
         </div>
       </div>
 
-      {/* Sem foto, a matéria começa direto no texto — um card vazio do
-          tamanho de uma capa fica pior do que não ter capa nenhuma. */}
+      {/* A capa aparece inteira: foto em pé fica numa coluna estreita e
+          foto deitada ocupa a largura toda. Sem foto, a matéria começa
+          direto no texto — um card vazio fica pior do que capa nenhuma. */}
       {noticia.imagem ? (
         <div className="mx-auto max-w-5xl px-6 pt-12 lg:px-8">
-          <div className="relative aspect-[16/10] overflow-hidden bg-surface md:aspect-[16/8]">
-            <CapaNoticia
-              noticia={noticia}
+          <div
+            className={`overflow-hidden bg-surface ${
+              capa!.retrato ? "mx-auto max-w-[540px]" : ""
+            }`}
+          >
+            <Image
+              src={noticia.imagem}
+              alt={noticia.imagemAlt ?? noticia.titulo}
+              width={capa!.largura}
+              height={capa!.altura}
               priority
-              sizes={{ width: 1400, height: 900 }}
-              className="h-full w-full object-cover object-center"
+              sizes={capa!.retrato ? "(max-width: 640px) 100vw, 540px" : "(max-width: 1024px) 100vw, 1024px"}
+              className="h-auto w-full"
             />
           </div>
         </div>
@@ -160,15 +169,17 @@ export default async function NoticiaPage({
           }
 
           if (bloco.tipo === "foto") {
+            const medida = medirImagem(bloco.src);
             return (
-              <figure key={index} className="mt-10">
+              <figure key={index} className={`mt-10 ${medida.retrato ? "mx-auto max-w-[520px]" : ""}`}>
                 <div className="overflow-hidden bg-surface">
                   <Image
                     src={bloco.src}
                     alt={bloco.alt}
-                    width={1200}
-                    height={900}
-                    className="h-auto w-full object-cover"
+                    width={medida.largura}
+                    height={medida.altura}
+                    sizes={medida.retrato ? "(max-width: 640px) 100vw, 520px" : "(max-width: 768px) 100vw, 768px"}
+                    className="h-auto w-full"
                   />
                 </div>
                 {bloco.legenda ? (

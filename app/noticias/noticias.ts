@@ -102,8 +102,8 @@ export const noticias: Noticia[] = [
       "Campeão na terceira edição depois de vencer Macedo por 6x1, Victor entregou o título. O cinturão masculino entra vago na 4ª edição.",
     data: "2026-09-20",
     categoria: "Atletas",
-    imagem: "/noticias/edicao3-victor-campeao.jpg",
-    imagemAlt: "Victor com o cinturão do Rei da Norte, ao lado de Macedo",
+    imagem: "/noticias/edicao1-victor-vencedor.jpg",
+    imagemAlt: "Victor acenando para o público em quadra",
     conteudo: [
       {
         tipo: "paragrafo",

@@ -75,7 +75,7 @@ export default function NoticiasPage() {
                       noticia={lead}
                       priority
                       sizes={{ width: 1400, height: 800 }}
-                      className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
+                      className="h-full w-full object-cover object-center transition duration-700 group-hover:scale-[1.04]"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-transparent" />
                   </div>
@@ -112,17 +112,17 @@ export default function NoticiasPage() {
                       <Link
                         key={noticia.slug}
                         href={`/noticias/${noticia.slug}`}
-                        className="group grid grid-cols-[auto_1fr] items-start gap-5 py-6 transition sm:grid-cols-[auto_120px_1fr]"
+                        className="group grid grid-cols-[auto_1fr] items-start gap-5 py-6 transition sm:grid-cols-[auto_140px_1fr]"
                       >
                         <span className="font-[family-name:var(--font-display)] text-3xl leading-none text-faint transition group-hover:text-gold">
                           {String(i + 2).padStart(2, "0")}
                         </span>
 
-                        <div className="hidden aspect-[4/3] overflow-hidden bg-surface sm:block">
+                        <div className="hidden aspect-[3/4] overflow-hidden bg-surface sm:block">
                           <CapaNoticia
                             noticia={noticia}
                             sizes={{ width: 320, height: 240 }}
-                            className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.06]"
+                            className="h-full w-full object-cover object-center transition duration-500 group-hover:scale-[1.06]"
                           />
                         </div>
 
