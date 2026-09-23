@@ -618,10 +618,12 @@ export default function X1DaNorteSite() {
         </div>
       </section>
 
-      {/* PARCEIROS */}
-      <section className="border-t border-line bg-surface py-10">
+      {/* PARCEIROS
+          Faixa sempre escura nos dois temas: parte dos logos dos patrocinadores
+          é clara (feita para fundo preto) e sumiria no tema claro. */}
+      <section className="border-t-2 border-gold bg-black py-10">
         <div className="mx-auto max-w-7xl px-6 text-center lg:px-8">
-          <p className="text-xs font-bold uppercase tracking-[0.3em] text-faint">Patrocinadores oficiais</p>
+          <p className="text-xs font-bold uppercase tracking-[0.3em] text-white/50">Patrocinadores oficiais</p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-7 md:gap-x-14">
             {partners.map((partner) => {
               const logo = (
@@ -630,7 +632,7 @@ export default function X1DaNorteSite() {
                   alt={partner.name}
                   width={170}
                   height={90}
-                  className="max-h-12 w-auto object-contain opacity-40 grayscale transition hover:opacity-90 hover:grayscale-0"
+                  className="max-h-12 w-auto object-contain opacity-60 grayscale transition hover:opacity-100 hover:grayscale-0"
                 />
               );
 
