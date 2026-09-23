@@ -20,8 +20,13 @@ export const NEXT_EVENT = {
   startDate: "2026-11-01T16:00:00-03:00",
   endDate: "2026-11-01T20:00:00-03:00",
   venue: "Arena Palestra",
-  // TODO: trocar pelo endereço completo (rua, número, bairro) quando tiver.
+  street: "R. Min. Oliveira Salazar, 1401",
+  district: "Santa Mônica",
   city: "Belo Horizonte",
   state: "MG",
+  postalCode: "31520-400",
   mapa: "https://share.google/Sb3qKag6TqqaaUNog",
 } as const;
+
+/** Endereço completo em uma linha, do jeito que se lê num convite. */
+export const NEXT_EVENT_ADDRESS = `${NEXT_EVENT.street} — ${NEXT_EVENT.district}, ${NEXT_EVENT.city}/${NEXT_EVENT.state}`;

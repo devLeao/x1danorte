@@ -8,7 +8,7 @@ import { CapaNoticia } from "./components/CapaNoticia";
 import { SiteFooter, SiteHeader } from "./components/SiteChrome";
 import { StickyAdBar } from "./components/StickyAdBar";
 import { formatarData, noticiasPublicadas } from "./noticias/noticias";
-import { NEXT_EVENT, SITE, SITE_URL } from "./site";
+import { NEXT_EVENT, NEXT_EVENT_ADDRESS, SITE, SITE_URL } from "./site";
 
 const NEXT_EVENT_ANNOUNCED = false;
 
@@ -105,15 +105,16 @@ const jsonLd = {
       sport: "Futebol",
       url: `${SITE_URL}/noticias/4a-edicao-x1-da-norte-01-11-2026`,
       image: `${SITE_URL}/opengraph-image`,
-      // TODO: acrescentar streetAddress quando tiver o endereço completo da arena.
       location: {
         "@type": "Place",
         name: NEXT_EVENT.venue,
         hasMap: NEXT_EVENT.mapa,
         address: {
           "@type": "PostalAddress",
+          streetAddress: `${NEXT_EVENT.street} — ${NEXT_EVENT.district}`,
           addressLocality: NEXT_EVENT.city,
           addressRegion: NEXT_EVENT.state,
+          postalCode: NEXT_EVENT.postalCode,
           addressCountry: "BR",
         },
       },
@@ -207,8 +208,9 @@ export default function X1DaNorteSite() {
             </h2>
             <p className="mt-5 font-[family-name:var(--font-display)] text-5xl leading-none md:text-7xl">01.11.26</p>
             <p className="mt-3 text-xs font-bold uppercase tracking-[0.3em] text-black/65">
-              Domingo, das 16h às 20h · Arena Palestra, BH
+              Domingo, das 16h às 20h · {NEXT_EVENT.venue}
             </p>
+            <p className="mt-2 text-sm text-black/70">{NEXT_EVENT_ADDRESS}</p>
             <p className="mt-6 max-w-lg text-base leading-7 text-black/75">
               A 4ª edição do X1 da Norte já tem data e local. O cinturão masculino está vago e entra em disputa aberta. Quer estar no card? Manda o desafio.
             </p>

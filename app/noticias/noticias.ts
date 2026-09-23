@@ -48,11 +48,11 @@ export const noticias: Noticia[] = [
       {
         tipo: "paragrafo",
         texto:
-          "O X1 da Norte marcou a sua quarta edição para o dia 1º de novembro de 2026, um domingo, das 16h às 20h, na Arena Palestra, em Belo Horizonte. Depois de três edições, a liga chega a esta com uma novidade que muda tudo: o cinturão masculino está vago.",
+          "O X1 da Norte marcou a sua quarta edição para o dia 1º de novembro de 2026, um domingo, das 16h às 20h, na Arena Palestra, na R. Min. Oliveira Salazar, 1401, no bairro Santa Mônica, em Belo Horizonte. Depois de três edições, a liga chega a esta com uma novidade que muda tudo: o cinturão masculino está vago.",
       },
       {
         tipo: "destaque",
-        texto: "4ª edição — domingo, 1º/11/2026, das 16h às 20h, na Arena Palestra.",
+        texto: "4ª edição — domingo, 1º/11/2026, das 16h às 20h, na Arena Palestra, Santa Mônica, BH.",
       },
       { tipo: "subtitulo", texto: "O trono masculino está vazio" },
       {
@@ -343,13 +343,13 @@ export const noticias: Noticia[] = [
       {
         tipo: "paragrafo",
         texto:
-          "Euller abriu o placar, Rodrigo buscou o empate e Euller voltou à frente logo depois. O jogo ficou pegado até o apito final, com Euller segurando a vantagem e levando os R$ 1.000 para casa.",
+          "Euller abriu o placar, Rodrigo buscou o empate e Euller voltou à frente logo depois. O jogo ficou pegado até o apito final, mas Euller segurou a vantagem, fechou em 2x1 e levou os R$ 1.000 para casa.",
       },
       {
         tipo: "placar",
         casa: "Euller",
         visitante: "Rodrigo",
-        resultado: "Vitória de Euller",
+        resultado: "2 x 1",
         nota: "Valendo R$ 1.000",
       },
       {
