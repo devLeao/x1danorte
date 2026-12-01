@@ -8,12 +8,9 @@ import { CapaNoticia } from "./components/CapaNoticia";
 import { SiteFooter, SiteHeader } from "./components/SiteChrome";
 import { StickyAdBar } from "./components/StickyAdBar";
 import { formatarData, noticiasPublicadas } from "./noticias/noticias";
-import { NEXT_EVENT, NEXT_EVENT_ADDRESS, SITE, SITE_URL } from "./site";
+import { SITE, SITE_URL } from "./site";
 
 const NEXT_EVENT_ANNOUNCED = false;
-
-// Início do próximo evento (01/11/2026 às 16h, domingo). Meses no JS começam em 0.
-const NEXT_EVENT_DATE = new Date(2026, 10, 1, 16, 0, 0);
 
 const fights = [
   {
@@ -49,6 +46,12 @@ type Momento = {
 };
 
 const momentos: Momento[] = [
+  { instagram: SITE.instagram, video: "/videos/edicao4-1.mp4", poster: "/videos/edicao4-1.jpg", title: "A entrada dos atletas" },
+  { instagram: SITE.instagram, video: "/videos/edicao4-2.mp4", poster: "/videos/edicao4-2.jpg", title: "Ela subiu na bola" },
+  { instagram: SITE.instagram, video: "/videos/edicao4-3.mp4", poster: "/videos/edicao4-3.jpg", title: "Duelo no feminino" },
+  { instagram: SITE.instagram, video: "/videos/edicao4-4.mp4", poster: "/videos/edicao4-4.jpg", title: "Lances da noite" },
+  { instagram: SITE.instagram, video: "/videos/edicao4-5.mp4", poster: "/videos/edicao4-5.jpg", title: "A torcida mirim" },
+  { instagram: SITE.instagram, video: "/videos/edicao4-6.mp4", poster: "/videos/edicao4-6.jpg", title: "X2 juvenil" },
   { instagram: "https://www.instagram.com/p/Dad-p7jxs1d/" },
   { instagram: "https://www.instagram.com/p/DaRCO_iRVZ2/" },
   { instagram: "https://www.instagram.com/p/DaOn8l2RYPS/" },
@@ -92,33 +95,6 @@ const jsonLd = {
       name: SITE.name,
       inLanguage: "pt-BR",
       publisher: { "@id": `${SITE_URL}/#organizacao` },
-    },
-    {
-      "@type": "SportsEvent",
-      name: NEXT_EVENT.name,
-      description:
-        "Quarta edição do X1 da Norte, com os cinturões do Rei e da Rainha da Norte em jogo.",
-      startDate: NEXT_EVENT.startDate,
-      endDate: NEXT_EVENT.endDate,
-      eventStatus: "https://schema.org/EventScheduled",
-      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-      sport: "Futebol",
-      url: `${SITE_URL}/noticias/4a-edicao-x1-da-norte-01-11-2026`,
-      image: `${SITE_URL}/opengraph-image`,
-      location: {
-        "@type": "Place",
-        name: NEXT_EVENT.venue,
-        hasMap: NEXT_EVENT.mapa,
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: `${NEXT_EVENT.street} — ${NEXT_EVENT.district}`,
-          addressLocality: NEXT_EVENT.city,
-          addressRegion: NEXT_EVENT.state,
-          postalCode: NEXT_EVENT.postalCode,
-          addressCountry: "BR",
-        },
-      },
-      organizer: { "@id": `${SITE_URL}/#organizacao` },
     },
   ],
 };
@@ -176,9 +152,9 @@ export default function X1DaNorteSite() {
         <div className="relative z-20 border-t border-line bg-bg">
           <div className="mx-auto grid max-w-7xl grid-cols-3 divide-x divide-line px-6 lg:px-8">
             {[
-              ["03", "DUELOS"],
-              ["04K", "MAIN EVENT"],
-              ["01", "CINTURÃO"],
+              ["04", "EDIÇÕES"],
+              ["02", "CINTURÕES"],
+              ["5ª", "EM BREVE"],
             ].map(([value, label]) => (
               <div key={label} className="px-4 py-5 text-center">
                 <p className="font-[family-name:var(--font-display)] text-4xl text-gold md:text-5xl">{value}</p>
@@ -206,13 +182,12 @@ export default function X1DaNorteSite() {
             <h2 className="mt-5 font-[family-name:var(--font-display)] text-6xl leading-[0.85] md:text-8xl">
               SAVE THE <span className="text-white">DATE</span>
             </h2>
-            <p className="mt-5 font-[family-name:var(--font-display)] text-5xl leading-none md:text-7xl">01.11.26</p>
+            <p className="mt-5 font-[family-name:var(--font-display)] text-5xl leading-none md:text-7xl">5ª EDIÇÃO</p>
             <p className="mt-3 text-xs font-bold uppercase tracking-[0.3em] text-black/65">
-              Domingo, das 16h às 20h · {NEXT_EVENT.venue}
+              Data e local em breve
             </p>
-            <p className="mt-2 text-sm text-black/70">{NEXT_EVENT_ADDRESS}</p>
             <p className="mt-6 max-w-lg text-base leading-7 text-black/75">
-              A 4ª edição do X1 da Norte já tem data e local. O cinturão masculino está vago e entra em disputa aberta. Quer estar no card? Manda o desafio.
+              A 4ª edição coroou Marlin como o novo Rei da Norte e Iza como a nova Rainha. A próxima já está sendo preparada. Quer estar no card? Manda o desafio.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <a
@@ -221,19 +196,23 @@ export default function X1DaNorteSite() {
               >
                 Quero estar no card
               </a>
-              <a
-                href={NEXT_EVENT.mapa}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/noticias/4a-edicao-x1-da-norte-resultados"
                 className="skew-tag inline-flex border-2 border-black px-8 py-4 text-sm font-bold uppercase tracking-[0.2em] text-black transition hover:bg-black hover:text-gold"
               >
-                Ver o local
-              </a>
+                Como foi a 4ª edição
+              </Link>
             </div>
           </div>
 
           <Reveal>
-            <Countdown target={NEXT_EVENT_DATE} />
+            <div className="border-2 border-black bg-black p-6 text-center text-white md:p-8">
+              <p className="text-xs font-bold uppercase tracking-[0.35em] text-gold">Fique ligado</p>
+              <p className="mt-5 font-[family-name:var(--font-display)] text-5xl leading-none md:text-6xl">EM BREVE</p>
+              <p className="mt-4 text-sm leading-6 text-white/60">
+                A data da 5ª edição sai primeiro no Instagram <span className="font-bold text-white">@x1_danorte</span>.
+              </p>
+            </div>
           </Reveal>
         </div>
       </section>
@@ -288,69 +267,61 @@ export default function X1DaNorteSite() {
             <div className="flex items-center gap-4">
               <span className="h-3 w-3 bg-gold pulse-dot" />
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.4em] text-faint">Cinturão vago</p>
+                <p className="text-xs font-bold uppercase tracking-[0.4em] text-faint">Atual campeão</p>
                 <h2 className="mt-2 font-[family-name:var(--font-display)] text-6xl leading-[0.85] text-ink-strong md:text-8xl">
                   REI DA <span className="text-gold">NORTE</span>
                 </h2>
               </div>
             </div>
-            <p className="max-w-md text-muted">Victor abriu mão do título. Pela primeira vez o cinturão masculino entra em disputa sem dono.</p>
+            <p className="max-w-md text-muted">O cinturão vago entrou em disputa na 4ª edição e saiu com dono: Marlin.</p>
           </div>
 
           <Reveal>
           <div className="grid gap-px overflow-hidden bg-line lg:grid-cols-[.95fr_1.05fr]">
             <div className="champion-frame">
-            <div className="relative min-h-[560px] overflow-hidden bg-surface">
+            <div className="relative min-h-[480px] overflow-hidden bg-surface md:min-h-[560px]">
               <p className="absolute left-0 top-0 z-10 bg-gold px-5 py-2 text-xs font-bold uppercase tracking-[0.3em] text-on-gold">
-                Cinturão vago
+                Rei atual
               </p>
               <Image
-                src="/confrontos/reidanorte.jpeg"
-                alt="Cinturão do Rei da Norte, atualmente sem dono"
-                width={900}
-                height={1200}
+                src="/noticias/edicao4-marlin-rei.jpg"
+                alt="Marlin com o cinturão e o troféu de Rei da Norte"
+                width={924}
+                height={1140}
                 priority
-                className="absolute inset-0 h-full w-full object-cover object-center opacity-45 grayscale"
+                className="absolute inset-0 h-full w-full object-cover object-top"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/20" />
-              <Image
-                src="/confrontos/cinturão.png"
-                alt="Cinturão Rei da Norte"
-                width={360}
-                height={260}
-                className="absolute right-6 top-16 z-10 w-28 rotate-6 object-contain drop-shadow-[0_18px_35px_rgba(0,0,0,.65)] sm:w-40"
-              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent" />
               <div className="on-photo absolute inset-x-0 bottom-0 p-7 md:p-9">
-                <p className="muted-on-photo text-xs font-bold uppercase tracking-[0.3em]">Sem dono desde a 3ª edição</p>
-                <h3 className="font-[family-name:var(--font-display)] text-6xl leading-[0.9] md:text-7xl">O trono está vazio</h3>
+                <p className="muted-on-photo text-xs font-bold uppercase tracking-[0.3em]">Dono do título</p>
+                <h3 className="font-[family-name:var(--font-display)] text-7xl leading-none text-ink-strong md:text-8xl">Marlin</h3>
                 <div className="mt-5 flex flex-wrap gap-3">
-                  <span className="border-on-photo border px-4 py-2 text-xs font-bold uppercase tracking-[0.2em]">Último campeão: Victor</span>
-                  <span className="bg-gold px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] keep-gold">Em disputa em 01/11</span>
+                  <span className="bg-gold px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] keep-gold">Campeão da 4ª edição</span>
                 </div>
               </div>
             </div>
             </div>
 
             <div className="flex flex-col justify-center bg-surface p-8 md:p-10">
-              <p className="text-xs font-bold uppercase tracking-[0.3em] text-gold">O trono</p>
+              <p className="text-xs font-bold uppercase tracking-[0.3em] text-gold">A conquista</p>
               <h3 className="mt-2 font-[family-name:var(--font-display)] text-4xl text-ink-strong md:text-5xl">
-                Quem vai ser o próximo Rei?
+                Marlin, o novo Rei da Norte
               </h3>
               <p className="mt-5 max-w-md text-base leading-7 text-muted">
-                Victor conquistou o cinturão na 3ª edição batendo Macedo por 6x1 — e depois abriu mão do título. Marlon, o primeiro Rei da história da liga, também já passou por ali. Agora o posto máximo do X1 da Norte não pertence a ninguém, e quem entrar no card de 1º de novembro pode sair de lá com ele.
+                Depois que Victor abriu mão do título, o trono masculino ficou vazio pela primeira vez. No dia 1º de novembro, na Arena Palestra, Marlin foi buscar o cinturão e saiu da 4ª edição como o novo Rei da Norte. Agora é ele quem defende o posto — quem vai ser o primeiro a desafiar?
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <a
                   href="#contato"
                   className="skew-tag w-fit bg-gold px-7 py-3 text-xs font-bold uppercase tracking-[0.2em] text-on-gold transition hover:bg-ink-strong hover:text-bg"
                 >
-                  Quero o cinturão
+                  Quero desafiar o Rei
                 </a>
                 <Link
-                  href="/noticias/victor-abre-mao-do-cinturao-rei-da-norte"
+                  href="/noticias/4a-edicao-x1-da-norte-resultados"
                   className="skew-tag w-fit border-2 border-gold px-7 py-3 text-xs font-bold uppercase tracking-[0.2em] text-gold transition hover:bg-gold hover:text-on-gold"
                 >
-                  Entenda o caso
+                  Como foi a 4ª edição
                 </Link>
               </div>
             </div>
@@ -380,16 +351,16 @@ export default function X1DaNorteSite() {
                 Rainha atual
               </p>
               <Image
-                src="/rafarainha.jpeg"
-                alt="Rafaela, atual Rainha da Norte"
-                width={1200}
+                src="/noticias/edicao4-campeas.jpg"
+                alt="Campeãs da 4ª edição com os cinturões do X1 da Norte"
+                width={900}
                 height={1600}
-                className="absolute inset-0 h-full w-full object-cover object-top"
+                className="absolute inset-0 h-full w-full object-cover object-[50%_45%]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent" />
               <div className="on-photo absolute inset-x-0 bottom-0 p-7 md:p-9">
                 <p className="muted-on-photo text-xs font-bold uppercase tracking-[0.3em]">Dona do título</p>
-                <h3 className="font-[family-name:var(--font-display)] text-7xl leading-none text-ink-strong md:text-8xl">Rafaela</h3>
+                <h3 className="font-[family-name:var(--font-display)] text-7xl leading-none text-ink-strong md:text-8xl">Iza</h3>
               </div>
             </div>
             </div>
@@ -397,10 +368,10 @@ export default function X1DaNorteSite() {
             <div className="flex flex-col justify-center bg-surface p-8 md:p-10">
               <p className="text-xs font-bold uppercase tracking-[0.3em] text-gold">A conquista</p>
               <h3 className="mt-2 font-[family-name:var(--font-display)] text-4xl text-ink-strong md:text-5xl">
-                Rafaela, Rainha da Norte
+                Iza, a nova Rainha da Norte
               </h3>
               <p className="mt-5 max-w-md text-base leading-7 text-muted">
-                Em uma noite mágica na Arena Águia Dourada, Rafaela leva o cinturão na partida contra Maiza e vence pelo placar de 4x1. O reinado começa — quem vai ser a próxima a desafiar?
+                Na 4ª edição, em 1º de novembro na Arena Palestra, Iza levou o cinturão feminino e sucede Rafaela no trono. O novo reinado começa — quem vai ser a primeira a desafiar?
               </p>
               <a
                 href="#contato"
@@ -429,7 +400,7 @@ export default function X1DaNorteSite() {
             <>
               <HorizontalScroller>
                 {momentos.map((momento, index) => (
-                  <div key={momento.instagram} className="shrink-0 snap-start" style={{ width: "min(85vw, 360px)" }}>
+                  <div key={momento.video ?? momento.instagram} className="shrink-0 snap-start" style={{ width: "min(85vw, 360px)" }}>
                     <Reveal delay={index * 100}>
                       {momento.video ? (
                         <div className="overflow-hidden border border-line bg-bg-deep">
@@ -654,44 +625,6 @@ export default function X1DaNorteSite() {
 
       <StickyAdBar />
     </main>
-  );
-}
-
-function Countdown({ target }: { target: Date }) {
-  // Só calcula no cliente pra não dar diferença entre servidor e navegador.
-  const [remaining, setRemaining] = useState<number | null>(null);
-
-  useEffect(() => {
-    const tick = () => setRemaining(Math.max(0, target.getTime() - Date.now()));
-    tick();
-    const id = window.setInterval(tick, 1000);
-    return () => window.clearInterval(id);
-  }, [target]);
-
-  const totalSeconds = remaining === null ? null : Math.floor(remaining / 1000);
-  const units: [string, number | null][] = [
-    ["Dias", totalSeconds === null ? null : Math.floor(totalSeconds / 86400)],
-    ["Horas", totalSeconds === null ? null : Math.floor((totalSeconds % 86400) / 3600)],
-    ["Min", totalSeconds === null ? null : Math.floor((totalSeconds % 3600) / 60)],
-    ["Seg", totalSeconds === null ? null : totalSeconds % 60],
-  ];
-
-  return (
-    <div className="border-2 border-black bg-black p-6 text-center text-white md:p-8">
-      <p className="text-xs font-bold uppercase tracking-[0.35em] text-gold">
-        {remaining === 0 ? "É hoje" : "Contagem regressiva"}
-      </p>
-      <div className="mt-5 grid grid-cols-4 divide-x divide-white/10">
-        {units.map(([label, value]) => (
-          <div key={label} className="px-2">
-            <p className="font-[family-name:var(--font-display)] text-4xl leading-none text-white tabular-nums sm:text-5xl md:text-6xl">
-              {value === null ? "--" : String(value).padStart(2, "0")}
-            </p>
-            <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.3em] text-white/45">{label}</p>
-          </div>
-        ))}
-      </div>
-    </div>
   );
 }
 

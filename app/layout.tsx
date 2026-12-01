@@ -26,7 +26,7 @@ const oswald = Oswald({
 });
 
 const description =
-  "Liga oficial de X1 e X2 de futebol em Belo Horizonte (MG). Cinturão do Rei e da Rainha da Norte, confrontos, notícias e a próxima edição em 01/11/2026.";
+  "Liga oficial de X1 e X2 de futebol em Belo Horizonte (MG). Cinturões do Rei e da Rainha da Norte, confrontos, resultados e notícias da liga.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

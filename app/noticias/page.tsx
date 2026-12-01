@@ -3,7 +3,7 @@ import Link from "next/link";
 import { CapaNoticia } from "../components/CapaNoticia";
 import { SiteFooter, SiteHeader } from "../components/SiteChrome";
 import { StickyAdBar } from "../components/StickyAdBar";
-import { NEXT_EVENT, NEXT_EVENT_ADDRESS, SITE_URL } from "../site";
+import { SITE_URL } from "../site";
 import { formatarData, noticiasPublicadas } from "./noticias";
 
 export const metadata: Metadata = {
@@ -151,28 +151,17 @@ export default function NoticiasPage() {
               <div className="border-2 border-gold bg-surface p-7">
                 <p className="text-xs font-bold uppercase tracking-[0.3em] text-gold">Próximo evento</p>
                 <p className="mt-3 font-[family-name:var(--font-display)] text-5xl leading-none text-ink-strong">
-                  01.11.26
+                  5ª EDIÇÃO
                 </p>
                 <p className="mt-3 text-sm leading-6 text-muted">
-                  Domingo, das 16h às 20h
-                  <br />
-                  <span className="font-bold text-ink-strong">{NEXT_EVENT.venue}</span>
-                  <br />
-                  {NEXT_EVENT_ADDRESS}
+                  Data e local em breve. O anúncio sai primeiro no Instagram{" "}
+                  <span className="font-bold text-ink-strong">@x1_danorte</span>.
                 </p>
-                <a
-                  href={NEXT_EVENT.mapa}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-4 inline-flex text-xs font-bold uppercase tracking-[0.2em] text-gold transition hover:text-ink-strong"
-                >
-                  Ver no mapa →
-                </a>
                 <Link
-                  href="/noticias/4a-edicao-x1-da-norte-01-11-2026"
+                  href="/noticias/4a-edicao-x1-da-norte-resultados"
                   className="skew-tag mt-6 inline-flex bg-gold px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] text-on-gold transition hover:bg-ink-strong hover:text-bg"
                 >
-                  Ver detalhes
+                  Como foi a 4ª edição
                 </Link>
               </div>
 

@@ -35,6 +35,99 @@ export type Noticia = {
 
 export const noticias: Noticia[] = [
   {
+    slug: "4a-edicao-x1-da-norte-resultados",
+    titulo: "4ª edição: Marlin é o novo Rei da Norte e Iza assume o trono feminino",
+    resumo:
+      "Na Arena Palestra, o cinturão masculino vago ganhou dono, o feminino trocou de mãos e o X2 coroou campeões entre os influenciadores e no juvenil.",
+    data: "2026-11-02",
+    categoria: "Resultados",
+    edicao: 4,
+    imagem: "/noticias/edicao4-entrada-fumaca.jpg",
+    imagemAlt: "Atletas da 4ª edição alinhados na entrada, com fumaça verde",
+    conteudo: [
+      {
+        tipo: "paragrafo",
+        texto:
+          "A quarta edição do X1 da Norte aconteceu no domingo, 1º de novembro de 2026, na Arena Palestra, no bairro Santa Mônica, em Belo Horizonte. Foi a edição dos títulos novos: o cinturão masculino, que estava vago, ganhou dono, e o feminino mudou de mãos.",
+      },
+      {
+        tipo: "foto",
+        src: "/noticias/edicao4-atletas-alinhados.jpg",
+        alt: "Atletas alinhados no centro da quadra antes dos jogos",
+        legenda: "A entrada dos atletas, com fumaça e o pórtico da Gás Mauro ao fundo.",
+      },
+
+      { tipo: "subtitulo", texto: "Rei da Norte: Marlin" },
+      {
+        tipo: "paragrafo",
+        texto:
+          "Com a saída de Victor, o trono masculino entrou em disputa aberta pela primeira vez na história da liga. Marlin foi quem saiu da Arena Palestra com o cinturão na cintura e o troféu nas mãos: é o novo Rei da Norte.",
+      },
+      {
+        tipo: "foto",
+        src: "/noticias/edicao4-marlin-rei.jpg",
+        alt: "Marlin com o cinturão e o troféu de Rei da Norte",
+        legenda: "Marlin, o novo Rei da Norte.",
+      },
+
+      { tipo: "subtitulo", texto: "Rainha da Norte: Iza" },
+      {
+        tipo: "paragrafo",
+        texto:
+          "No feminino, Iza é a nova Rainha da Norte e sucede Rafaela, campeã da terceira edição. O cinturão segue em jogo e quem quiser tirá-lo vai ter que ir buscar dentro da quadra.",
+      },
+      {
+        tipo: "foto",
+        src: "/noticias/edicao4-campeas.jpg",
+        alt: "Campeãs da 4ª edição com os cinturões do X1 da Norte",
+        legenda: "As campeãs da noite com os cinturões.",
+      },
+
+      { tipo: "subtitulo", texto: "X2: influenciadores e juvenil" },
+      {
+        tipo: "paragrafo",
+        texto:
+          "O X2 teve duas disputas. Entre os influenciadores, Tayla e Yanzin foram coroados Reis do X2. No juvenil, o título ficou com Riquelme e Gustavyn.",
+      },
+      {
+        tipo: "foto",
+        src: "/noticias/edicao4-x2-campeoes.jpg",
+        alt: "Campeões do X2 com os cinturões e o troféu",
+        legenda: "Os campeões do X2 com os cinturões.",
+      },
+
+      { tipo: "subtitulo", texto: "A festa na arquibancada" },
+      {
+        tipo: "paragrafo",
+        texto:
+          "A quarta edição teve clima de família: crianças, pais e torcedores passaram pelo painel de fotos, e os patrocinadores marcaram presença no uniforme e no pórtico de entrada.",
+      },
+      {
+        tipo: "foto",
+        src: "/noticias/edicao4-criancas-painel.jpg",
+        alt: "Crianças posando em frente ao painel de patrocinadores",
+        legenda: "A torcida mirim no painel de patrocinadores.",
+      },
+      {
+        tipo: "foto",
+        src: "/noticias/edicao4-familias.jpg",
+        alt: "Famílias com a camisa do X1 da Norte na quadra",
+        legenda: "Famílias vestidas com a camisa do X1 da Norte.",
+      },
+      {
+        tipo: "foto",
+        src: "/noticias/edicao4-time-diogo-europa.jpg",
+        alt: "Atletas e organização reunidos na quadra no fim da noite",
+        legenda: "Atletas reunidos na quadra da Arena Palestra.",
+      },
+      {
+        tipo: "destaque",
+        texto: "A 5ª edição já está sendo preparada. A data sai primeiro no Instagram @x1_danorte.",
+      },
+    ],
+  },
+
+  {
     slug: "4a-edicao-x1-da-norte-01-11-2026",
     titulo: "4ª edição do X1 da Norte: 1º de novembro, na Arena Palestra",
     resumo:
