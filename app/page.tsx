@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { CapaNoticia } from "./components/CapaNoticia";
 import { SiteFooter, SiteHeader } from "./components/SiteChrome";
 import { StickyAdBar } from "./components/StickyAdBar";
+import { HackOverlay } from "./components/HackOverlay";
 import { formatarData, noticiasPublicadas } from "./noticias/noticias";
 import { SITE, SITE_URL } from "./site";
 
@@ -107,6 +108,7 @@ export default function X1DaNorteSite() {
 
   return (
     <main className="min-h-screen bg-bg pb-[92px] font-[family-name:var(--font-tag)] text-ink selection:bg-gold selection:text-on-gold md:pb-[118px]">
+      <HackOverlay />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
