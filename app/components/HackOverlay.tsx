@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import { SITE } from "../site";
 
-// Pronunciamento: sábado, 02/01/2027, 19h (horário de Brasília).
+// Pronunciamento: sábado, 02/01/2027, 12h (horário de Brasília).
 // Antes disso o site fica "invadido"; depois, mostra a revelação da Liga X1 MG.
-const REVEAL_AT = new Date("2027-01-02T19:00:00-03:00").getTime();
+const REVEAL_AT = new Date("2027-01-02T12:00:00-03:00").getTime();
 const DISMISS_KEY = "liga-x1-mg-revelacao-vista";
 
 const ETAPAS = [
@@ -113,7 +113,7 @@ export function HackOverlay() {
               </div>
             ))}
           </div>
-          <p className="hx-date">SÁBADO · 02.01 · 19H</p>
+          <p className="hx-date">SÁBADO · 02.01 · 12H</p>
           <a className="hx-ig" href={SITE.instagram} target="_blank" rel="noopener noreferrer">
             Ative as notificações no @x1_danorte
           </a>
