@@ -35,6 +35,89 @@ export type Noticia = {
 
 export const noticias: Noticia[] = [
   {
+    slug: "liga-x1-minas-gerais-2027",
+    titulo: "Liga X1 Minas Gerais: 5 cidades, Super X1 e R$ 4.000 para o rei de 2027",
+    resumo:
+      "O X1 da Norte lança a Liga X1 MG, um circuito com etapas em Vespasiano, Santa Luzia, Betim, Venda Nova e Belo Horizonte. Os 8 melhores decidem o título no Super X1, em novembro.",
+    data: "2027-01-01",
+    categoria: "Anúncio",
+    imagem: "/noticias/liga-x1-mg-capa.jpg",
+    imagemAlt: "Logo da Liga X1 Minas Gerais ao lado do cinturão de campeão",
+    conteudo: [
+      {
+        tipo: "paragrafo",
+        texto:
+          "2026 foi só o começo. Depois de quatro edições e mais de 1 milhão de visualizações no Instagram, o X1 da Norte lança em 2027 a Liga X1 Minas Gerais: um campeonato que roda o ano inteiro, passa por cinco cidades e termina com uma grande final entre os melhores de cada etapa.",
+      },
+      { tipo: "subtitulo", texto: "As 5 etapas" },
+      {
+        tipo: "lista",
+        itens: [
+          "Março — Vespasiano, realização X1 da Norte",
+          "Abril — Santa Luzia, realização X1 da Norte",
+          "Junho — Betim, realização Betim X1",
+          "Julho — Venda Nova, realização X1 da Norte",
+          "Setembro — Belo Horizonte, realização X1 da BK",
+        ],
+      },
+      {
+        tipo: "foto",
+        src: "/noticias/liga-x1-mg-etapas.jpg",
+        alt: "Arte com as cinco etapas da Liga X1 MG e quem organiza cada uma",
+        legenda: "As etapas de 2027 e quem organiza cada uma.",
+      },
+      {
+        tipo: "paragrafo",
+        texto:
+          "A liga nasce junto com X1 parceiros: o Betim X1 organiza a etapa de Betim e o X1 da BK, a de Belo Horizonte. Todas seguem o mesmo formato e valem vaga para a final.",
+      },
+      { tipo: "subtitulo", texto: "Como funciona cada etapa" },
+      {
+        tipo: "paragrafo",
+        texto:
+          "Cada etapa reúne 8 atletas em mata-mata, sempre aos sábados, a partir das 19h, em três sábados seguidos: quartas de final no primeiro, semifinal no segundo e a grande final no terceiro, com troféu para o campeão. Assim ninguém joga mais de uma partida valendo na mesma noite. Cada etapa tem ainda um sábado reserva, em caso de chuva.",
+      },
+      { tipo: "subtitulo", texto: "Super X1: a final da temporada" },
+      {
+        tipo: "paragrafo",
+        texto:
+          "Os 8 melhores da temporada se classificam para o Super X1, em novembro, disputado no mesmo formato: quartas, semi e final em três sábados. Quem se classifica não paga inscrição.",
+      },
+      {
+        tipo: "lista",
+        itens: [
+          "Vespasiano: campeão e vice (2 vagas)",
+          "Santa Luzia: campeão e vice (2 vagas)",
+          "Betim: campeão e vice (2 vagas)",
+          "Venda Nova: campeão (1 vaga)",
+          "Belo Horizonte: campeão (1 vaga)",
+        ],
+      },
+      {
+        tipo: "foto",
+        src: "/noticias/liga-x1-mg-super-x1.jpg",
+        alt: "Arte com as vagas de cada cidade no Super X1",
+        legenda: "As 8 vagas do Super X1.",
+      },
+      {
+        tipo: "destaque",
+        texto: "O campeão do Super X1 leva R$ 4.000 e o cinturão de rei da Liga X1 MG.",
+      },
+      { tipo: "subtitulo", texto: "Todos os jogos ao vivo" },
+      {
+        tipo: "paragrafo",
+        texto:
+          "Todas as partidas das cinco etapas e do Super X1 serão transmitidas ao vivo no YouTube da Zona Mista TV, com placar na tela, replay dos lances e narração.",
+      },
+      { tipo: "subtitulo", texto: "Inscrições" },
+      {
+        tipo: "paragrafo",
+        texto:
+          "As inscrições abrem em breve, começando pela etapa de Vespasiano. Siga o @x1_danorte e ative as notificações para não perder a abertura.",
+      },
+    ],
+  },
+  {
     slug: "4a-edicao-x1-da-norte-resultados",
     titulo: "4ª edição: Marlin é o novo Rei da Norte e Iza assume o trono feminino",
     resumo:
